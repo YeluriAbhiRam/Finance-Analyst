@@ -24,6 +24,3 @@ This folder holds golden-eval outputs from `scripts/golden_eval.py`.
 
 All other eval artifacts (`golden_eval_*`, `*_progress.json`) are gitignored. Re-run with:
 
-```bash
-GOLDEN_EVAL_QUERY_DELAY_SECONDS=60 PYTHONPATH=. .venv/bin/python scripts/golden_eval.py
-```
