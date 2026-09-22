@@ -57,3 +57,7 @@ pytest-asyncio>=0.23.0          # async test support for pipeline tests
 # ── Notebook Exploration ──────────────────────────────────────────────────────
 jupyterlab>=4.0.0
 ipykernel>=6.29.0
+
+# ── Demo UI (Chainlit) ────────────────────────────────────────────────────────
+chainlit>=2.0.0,<3.0.0          # thin chat UI over src.pipeline.RAGPipeline
+
