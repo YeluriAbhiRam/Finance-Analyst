@@ -2,6 +2,10 @@
 
 Writes both a machine-readable JSON artifact and a Markdown report to results/.
 
+This is the **canonical evidence / agent-path** evaluator used for
+``results/baseline.json``. It is intentionally separate from
+``scripts/e2e_eval.py`` (retrieve → rerank → generate via ``RAGPipeline``).
+
 Usage:
     PYTHONPATH=. .venv/bin/python scripts/golden_eval.py
 
@@ -19,26 +23,25 @@ from __future__ import annotations
 import asyncio
 import json
 import os
-import re
 from datetime import date
 from pathlib import Path
 from typing import Any
 
 from src.agent import run_agent
+from src.golden_suite import (
+    dataset_query_count,
+    extract_numbers,
+    filing_sources_from_chunks,
+    load_cases as _load_cases,
+    numeric_recall_metrics,
+    resolve_golden_path,
+    source_metrics,
+)
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-GOLDEN_PATH = PROJECT_ROOT / os.getenv(
-    "GOLDEN_EVAL_DATASET",
-    "data/rag-golden-queries-v3.md",
-)
+GOLDEN_PATH = resolve_golden_path()
 RESULTS_DIR = PROJECT_ROOT / "results"
 RUN_DATE = date.today().isoformat()
-
-
-def dataset_query_count() -> int:
-    """Count query headings for an unambiguous artifact-name suite label."""
-    text = GOLDEN_PATH.read_text(encoding="utf-8")
-    return len(re.findall(r"^###\s+Q\d+:", text, flags=re.MULTILINE))
 
 
 def resolve_llm_provider() -> str:
@@ -59,7 +62,7 @@ def resolve_llm_provider() -> str:
 
 def default_run_name() -> str:
     """Build a filename-safe run name that identifies the evaluated stack."""
-    query_count = dataset_query_count()
+    query_count = dataset_query_count(GOLDEN_PATH)
     llm = resolve_llm_provider()
     vector_store = "qdrant-cloud" if os.getenv("QDRANT_URL") else "qdrant-local"
     retrieval = os.getenv("RETRIEVAL_MODE", "hybrid").strip().lower()
@@ -95,67 +98,10 @@ QUERY_TIMEOUT_SECONDS = float(os.getenv("GOLDEN_EVAL_QUERY_TIMEOUT_SECONDS", "12
 # free tier). Default 0 preserves existing behavior for Azure/OpenAI runs.
 QUERY_DELAY_SECONDS = float(os.getenv("GOLDEN_EVAL_QUERY_DELAY_SECONDS", "0"))
 
-QUERY_PATTERN = re.compile(
-    r"###\s+Q(?P<qid>\d+):\s*(?P<title>.*?)\n"
-    r".*?^\s*\*\s+\*\*Query\*\*:\s*(?P<query>.*?)\n"
-    r".*?^\s*\*\s+\*\*Target Ground Truth Answer\*\*:\s*(?P<answer>.*?)\n"
-    r"^\s*\*\s+\*\*Source Filings\*\*:\s*(?P<sources>.*?)(?:\n\s*\n|\Z)",
-    re.DOTALL | re.MULTILINE,
-)
-
-
-def clean(text: str) -> str:
-    """Collapse whitespace in text extracted from the Markdown suite."""
-    return re.sub(r"\s+", " ", text).strip()
-
-
-def normalize_source(source: str) -> str:
-    """Normalize company filename aliases and PDF/HTML extension differences."""
-    normalized = source.strip().strip("`").lower()
-    normalized = normalized.replace("intl-", "intc-")
-    normalized = normalized.replace("boeing-", "ba-")
-    normalized = normalized.replace("nvidia-", "nvda-")
-    normalized = normalized.replace("jpmorgan-", "jpm-")
-    normalized = re.sub(r"_chunks\.md$", "", normalized)
-    return re.sub(r"\.(pdf|htm|html|md)$", "", normalized)
-
-
-def parse_sources(text: str) -> list[str]:
-    """Extract source filenames from a golden query Source Filings field."""
-    quoted_sources = re.findall(r"`([^`]+)`", text)
-    candidates = quoted_sources or re.split(r",\s*", text)
-    return [normalize_source(source) for source in candidates if source.strip()]
-
-
-def extract_numbers(text: str) -> list[str]:
-    """Extract normalized numerical tokens for a simple factual-recall metric."""
-    tokens = re.findall(r"\$?\(?\d[\d,]*(?:\.\d+)?\)?%?", text)
-    numbers: list[str] = []
-    for token in tokens:
-        normalized = token.replace("$", "").replace(",", "").replace("%", "")
-        normalized = normalized.replace("(", "-").replace(")", "").strip()
-        if normalized:
-            numbers.append(normalized)
-    return sorted(set(numbers))
-
 
 def load_cases() -> list[dict[str, Any]]:
-    """Load all evaluation cases from the golden-query Markdown document."""
-    text = GOLDEN_PATH.read_text(encoding="utf-8")
-    cases: list[dict[str, Any]] = []
-    for match in QUERY_PATTERN.finditer(text):
-        cases.append(
-            {
-                "id": int(match.group("qid")),
-                "title": clean(match.group("title")),
-                "query": clean(match.group("query")),
-                "ground_truth": clean(match.group("answer")),
-                "expected_sources": parse_sources(match.group("sources")),
-            }
-        )
-    if not cases:
-        raise RuntimeError(f"No golden queries found in {GOLDEN_PATH}")
-    return sorted(cases, key=lambda case: case["id"])
+    """Load golden cases from the configured suite path."""
+    return _load_cases(GOLDEN_PATH)
 
 
 async def evaluate_case(case: dict[str, Any]) -> dict[str, Any]:
@@ -164,37 +110,18 @@ async def evaluate_case(case: dict[str, Any]) -> dict[str, Any]:
     filtered_documents = result.get("filtered_documents", [])
     generation = result.get("generation", "")
 
-    retrieved_sources = sorted(
-        {
-            normalize_source((document.get("metadata") or {}).get("filing_source", ""))
-            for document in filtered_documents
-            if (document.get("metadata") or {}).get("filing_source")
-        }
+    sources = source_metrics(
+        case["expected_sources"],
+        filing_sources_from_chunks(filtered_documents),
     )
-    expected_sources = sorted(set(case["expected_sources"]))
-    matched_sources = sorted(set(expected_sources) & set(retrieved_sources))
-
-    source_recall = len(matched_sources) / len(expected_sources) if expected_sources else 0.0
-    source_precision = len(matched_sources) / len(retrieved_sources) if retrieved_sources else 0.0
-
-    expected_numbers = extract_numbers(case["ground_truth"])
-    generated_numbers = extract_numbers(generation)
-    matched_numbers = sorted(set(expected_numbers) & set(generated_numbers))
-    numeric_recall = len(matched_numbers) / len(expected_numbers) if expected_numbers else 0.0
+    numbers = numeric_recall_metrics(case["ground_truth"], generation)
 
     return {
         "id": case["id"],
         "title": case["title"],
         "query": case["query"],
-        "expected_sources": expected_sources,
-        "retrieved_sources": retrieved_sources,
-        "matched_sources": matched_sources,
-        "source_recall": round(source_recall, 3),
-        "source_precision": round(source_precision, 3),
-        "ground_truth_numbers": expected_numbers,
-        "generated_numbers": generated_numbers,
-        "matched_numbers": matched_numbers,
-        "numeric_recall": round(numeric_recall, 3),
+        **sources,
+        **numbers,
         "retrieved_count": len(result.get("documents", [])),
         "filtered_count": len(filtered_documents),
         "fallback_triggered": result.get("retry_count", 0) > 0,
@@ -213,6 +140,7 @@ def build_summary(rows: list[dict[str, Any]]) -> dict[str, Any]:
         for row in rows
     )
     return {
+        "eval_kind": "agent_evidence_baseline",
         "golden_file": str(GOLDEN_PATH),
         "run_date": RUN_DATE,
         "query_count": query_count,

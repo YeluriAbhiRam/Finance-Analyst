@@ -119,7 +119,8 @@ class _LLMGenerationPayload(BaseModel):
         ...,
         description=(
             "Grounded natural-language answer. Use [Source N] inline citations. "
-            "If evidence is insufficient, state that clearly and do not invent facts."
+            "If evidence is insufficient, set evidence_sufficient=false, explain what "
+            "is missing, and do not invent figures or citations."
         ),
     )
     cited_source_ids: List[int] = Field(
@@ -127,8 +128,11 @@ class _LLMGenerationPayload(BaseModel):
         description="1-based Source N ids actually used in the answer",
     )
     evidence_sufficient: bool = Field(
-        ...,
-        description="False when the supplied passages cannot support a complete answer",
+        default=True,
+        description=(
+            "False when the supplied passages cannot support a complete answer. "
+            "Defaults to True if omitted by the model."
+        ),
     )
     insufficient_reason: Optional[str] = Field(
         default=None,
