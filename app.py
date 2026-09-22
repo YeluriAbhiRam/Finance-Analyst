@@ -24,6 +24,7 @@ if str(PROJECT_ROOT) not in sys.path:
 load_dotenv(PROJECT_ROOT / ".env")
 
 from src.pipeline import RAGPipeline  # noqa: E402
+from src.runtime_env import validate_cloud_runtime_env  # noqa: E402
 from src.ui_format import format_pipeline_response  # noqa: E402
 
 logging.basicConfig(
@@ -93,6 +94,7 @@ async def on_chat_start() -> None:
 
     async with cl.Step(name="Initialising retrieval stack", type="run") as step:
         try:
+            validate_cloud_runtime_env()
             pipeline = RAGPipeline()
             # Eagerly connect to Qdrant / Voyage so the first question is faster.
             pipeline._get_retriever()
@@ -104,8 +106,12 @@ async def on_chat_start() -> None:
             await cl.Message(
                 content=(
                     "**Startup error**\n\n"
-                    f"Could not initialise the RAG pipeline: `{type(exc).__name__}: {exc}`\n\n"
-                    "Check `.env` credentials (Qdrant, Voyage, Mistral) and try again."
+                    f"Could not initialise the RAG pipeline:\n\n"
+                    f"```\n{type(exc).__name__}: {exc}\n```\n\n"
+                    "For Hugging Face Spaces, set **Space Secrets** "
+                    "`QDRANT_URL`, `QDRANT_API_KEY`, `VOYAGE_API_KEY`, and "
+                    "`MISTRAL_AI_STUDIO_KEY` (alias: `MISTRAL_API_KEY`). "
+                    "Locally, put the same values in `.env`. See README.md."
                 )
             ).send()
 

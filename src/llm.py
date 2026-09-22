@@ -40,7 +40,7 @@ def resolve_llm_provider() -> str:
         return "openai"
     if os.getenv("GROQ_API_KEY"):
         return "groq"
-    if os.getenv("MISTRAL_AI_STUDIO_KEY"):
+    if os.getenv("MISTRAL_AI_STUDIO_KEY") or os.getenv("MISTRAL_API_KEY"):
         return "mistral"
     return "unconfigured"
 
@@ -160,7 +160,11 @@ def build_chat_llm(temperature: float = 0.0) -> Any:
     azure_key = os.getenv("AZURE_OPENAI_API_KEY", "")
     openai_key = os.getenv("OPENAI_API_KEY", "")
     groq_key = os.getenv("GROQ_API_KEY", "")
-    mistral_key = os.getenv("MISTRAL_AI_STUDIO_KEY", "")
+    # Primary project name; MISTRAL_API_KEY accepted as Spaces-friendly alias.
+    mistral_key = (
+        os.getenv("MISTRAL_AI_STUDIO_KEY", "").strip()
+        or os.getenv("MISTRAL_API_KEY", "").strip()
+    )
 
     builders = {
         "azure": azure_key,
@@ -177,7 +181,8 @@ def build_chat_llm(temperature: float = 0.0) -> Any:
         if not builders[provider_override]:
             raise RuntimeError(
                 f"LLM_PROVIDER={provider_override!r} but its API key env var "
-                "is not set. Add it to your .env file."
+                "is not set. Add it to your .env file "
+                "(for Mistral: MISTRAL_AI_STUDIO_KEY or MISTRAL_API_KEY)."
             )
         if provider_override == "azure":
             return _build_azure_llm(azure_key, temperature)
@@ -198,6 +203,6 @@ def build_chat_llm(temperature: float = 0.0) -> Any:
 
     raise RuntimeError(
         "No LLM credentials found. Set OPENAI_API_KEY, "
-        "AZURE_OPENAI_API_KEY + AZURE_OPENAI_ENDPOINT, GROQ_API_KEY, or "
-        "MISTRAL_AI_STUDIO_KEY in your environment or .env file."
+        "AZURE_OPENAI_API_KEY + AZURE_OPENAI_ENDPOINT, GROQ_API_KEY, "
+        "MISTRAL_AI_STUDIO_KEY, or MISTRAL_API_KEY in your environment or .env file."
     )

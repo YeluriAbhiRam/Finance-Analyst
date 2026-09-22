@@ -1,0 +1,17 @@
+# Runtime dependencies for Hugging Face Spaces (Docker + Chainlit demo).
+# Cloud stack only: Qdrant Cloud + Voyage APIs + Mistral API + Chainlit UI.
+# Does NOT include local torch / sentence-transformers / Jupyter (see requirements.txt).
+
+chainlit>=2.0.0,<3.0.0
+python-dotenv>=1.0.0
+pydantic>=2.0.0
+numpy>=1.26.0
+
+# Retrieval / generation (cloud)
+qdrant-client>=1.9.0,<2.0.0
+voyageai>=0.3.0,<1.0.0
+rank-bm25>=0.2.2
+
+# Mistral chat via existing LangChain client factory
+langchain-core>=0.3.85,<0.4.0
+langchain-mistralai>=0.2.0,<1.0.0

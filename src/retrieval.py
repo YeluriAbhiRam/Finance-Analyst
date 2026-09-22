@@ -86,7 +86,10 @@ from dotenv import load_dotenv
 from qdrant_client import QdrantClient
 from qdrant_client.models import FieldCondition, Filter, MatchValue
 from rank_bm25 import BM25Okapi
-from sentence_transformers import CrossEncoder, SentenceTransformer
+
+# sentence-transformers / CrossEncoder are imported lazily inside HybridRetriever
+# when EMBEDDING_PROVIDER / RERANKER_PROVIDER select local models. This keeps the
+# Hugging Face Spaces (Voyage + Qdrant Cloud) image free of torch.
 
 # ─────────────────────────────────────────────────────────────────────────────
 # 0.  Bootstrap
@@ -333,6 +336,8 @@ class HybridRetriever:
                 api_version=AZURE_OPENAI_API_VERSION,
             )
         else:
+            from sentence_transformers import SentenceTransformer
+
             logger.info("Loading dense encoder '%s'", embedding_model)
             self._encoder = SentenceTransformer(
                 embedding_model,
@@ -352,6 +357,8 @@ class HybridRetriever:
             logger.info("Loading Voyage API reranker '%s'", VOYAGE_RERANK_MODEL)
             self._reranker = voyageai.Client(api_key=VOYAGE_API_KEY)
         else:
+            from sentence_transformers import CrossEncoder
+
             logger.info("Loading cross-encoder reranker '%s'", reranker_model)
             self._reranker = CrossEncoder(
                 reranker_model,
