@@ -1,0 +1,59 @@
+# ─── Multi-Agent Corrective RAG Platform — Requirements ──────────────────────
+# Phase 1: Data Ingestion Pipeline, Chunking, Vector DB
+#
+# Install:
+#   pip install -r requirements.txt
+#
+# Notes:
+#   • torch is CPU-only by default. For GPU (CUDA 12.x):
+#       pip install torch --index-url https://download.pytorch.org/whl/cu121
+#   • pdfplumber version pinned to avoid pdfminer.six API breaks.
+# ─────────────────────────────────────────────────────────────────────────────
+
+# ── PDF Parsing ───────────────────────────────────────────────────────────────
+pdfplumber>=0.11.0,<0.12.0      # layout-aware PDF parser; best-in-class table detection
+pypdf>=4.0.0                    # lightweight fallback PDF reader (pdfplumber dependency)
+
+# ── LangChain Core ────────────────────────────────────────────────────────────
+langchain>=0.2.0,<0.4.0
+langchain-core>=0.3.85,<0.4.0
+langchain-community>=0.2.0,<0.4.0
+langchain-experimental>=0.0.60  # SemanticChunker lives here
+langgraph>=0.2.0,<0.4.0         # Phase 3: Agentic control-flow graph
+
+# ── Embedding Integrations ────────────────────────────────────────────────────
+langchain-openai>=0.1.0,<0.3.0  # OpenAI text-embedding-3-small
+langchain-huggingface>=0.0.6    # HuggingFace BAAI/bge-large-en-v1.5
+langchain-groq>=0.2.0,<1.0.0   # Groq-hosted open-source LLMs (A/B comparison)
+langchain-mistralai>=0.2.0,<1.0.0  # Mistral AI Studio chat models
+voyageai>=0.3.0,<1.0.0         # Voyage finance embeddings and API reranker
+
+# ── Embeddings / Transformers (HuggingFace local inference) ───────────────────
+sentence-transformers>=3.0.0    # loads BAAI BGE models; required by langchain-huggingface
+transformers>=4.40.0
+torch>=2.0.0                    # CPU build by default (see note above for GPU)
+huggingface-hub>=0.23.0
+
+# ── Vector Database ───────────────────────────────────────────────────────────
+qdrant-client>=1.9.0,<2.0.0    # local file-based Qdrant (no Docker required)
+
+# ── Sparse Retrieval (BM25) ───────────────────────────────────────────────────
+rank-bm25>=0.2.2                # BM25Okapi; Phase 2 hybrid search
+
+# ── Environment & Configuration ───────────────────────────────────────────────
+python-dotenv>=1.0.0            # loads .env into os.environ
+
+# ── Async Utilities ───────────────────────────────────────────────────────────
+aiofiles>=23.0.0                # async file I/O (used in future pipeline stages)
+
+# ── Data Processing ───────────────────────────────────────────────────────────
+numpy>=1.26.0
+pandas>=2.0.0
+
+# ── Testing ───────────────────────────────────────────────────────────────────
+pytest>=8.0.0
+pytest-asyncio>=0.23.0          # async test support for pipeline tests
+
+# ── Notebook Exploration ──────────────────────────────────────────────────────
+jupyterlab>=4.0.0
+ipykernel>=6.29.0

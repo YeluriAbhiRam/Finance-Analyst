@@ -1,0 +1,1881 @@
+{
+  "summary": {
+    "golden_file": "/Users/abhiramyeluri/Desktop/projects/Finance-Analyst/data/rag-golden-queries-v3.md",
+    "run_date": "2026-09-22",
+    "query_count": 50,
+    "error_count": 41,
+    "valid_for_baseline_comparison": false,
+    "avg_source_recall": 0.147,
+    "avg_source_precision": 0.117,
+    "avg_numeric_recall": 0.128,
+    "strict_pass_count": 5,
+    "strict_pass_rate": 0.1
+  },
+  "rows": [
+    {
+      "id": 1,
+      "title": "Boeing's 2023 Consolidated Performance",
+      "query": "What was Boeing's total consolidated revenue and GAAP net loss attributable to shareholders in 2023?",
+      "expected_sources": [
+        "ba-2023"
+      ],
+      "retrieved_sources": [
+        "ba-2023",
+        "ba-2024",
+        "ba-2025"
+      ],
+      "matched_sources": [
+        "ba-2023"
+      ],
+      "source_recall": 1.0,
+      "source_precision": 0.333,
+      "ground_truth_numbers": [
+        "2023",
+        "2222",
+        "3.67",
+        "31",
+        "77794"
+      ],
+      "generated_numbers": [
+        "0",
+        "036",
+        "072",
+        "1",
+        "10",
+        "13",
+        "19",
+        "2",
+        "2023",
+        "2024",
+        "2025",
+        "209",
+        "2151",
+        "2222",
+        "259",
+        "27",
+        "29",
+        "3",
+        "31",
+        "351",
+        "3668",
+        "4",
+        "42",
+        "437",
+        "4571",
+        "5",
+        "50",
+        "51",
+        "5535",
+        "5794",
+        "57955",
+        "66",
+        "7",
+        "75578",
+        "77794",
+        "8",
+        "8384854",
+        "86070587",
+        "8726",
+        "9"
+      ],
+      "matched_numbers": [
+        "2023",
+        "2222",
+        "31",
+        "77794"
+      ],
+      "numeric_recall": 0.8,
+      "retrieved_count": 10,
+      "filtered_count": 5,
+      "fallback_triggered": false,
+      "generation": "Based on the provided sources, the following information is available for **Boeing's 2023 financials**:\n\n- **Total consolidated revenue**: **$77,794 million** ([Source 1], Consolidated Statements of Operations, page 51).\n- **GAAP net loss attributable to shareholders**: **$2,222 million** ([Source 1], Consolidated Statements of Operations, page 51).\n\n### Sources\n| chunk_id | fiscal_year | section_name |\n|-----------|-------------|---------------|\n| 86070587-d209-50e0-9d3f-5fd351d036ea | 2023 | Item 8 - Financial Statements |\n| 8c8d259a-3e29-5535-8726-ac66b3668c13 | 2024 | Item 8 - Financial Statements |\n| 75578e2e-4571-5b31-8d50-c2ac2fca437e | 2024 | Item 8 - Financial Statements |\n| 8384854c-19d2-5ef4-aa27-e42c57955 | 2023 | Item 7 - MD&A |\n| 9efe9b3c-2151-5794-bfdb-d8ecd10a072c | 2025 | Item 8 - Financial Statements |"
+    },
+    {
+      "id": 2,
+      "title": "Intel's RibbonFET and PowerVia Architectural Technologies",
+      "query": "What are the two breakthrough transistor and power routing technologies introduced in Intel's 18A/20A process nodes, and what does each do?",
+      "expected_sources": [
+        "intc-2024",
+        "intc-2025"
+      ],
+      "retrieved_sources": [
+        "intc-2023",
+        "intc-2024",
+        "intc-2025"
+      ],
+      "matched_sources": [
+        "intc-2024",
+        "intc-2025"
+      ],
+      "source_recall": 1.0,
+      "source_precision": 0.667,
+      "ground_truth_numbers": [
+        "1",
+        "2"
+      ],
+      "generated_numbers": [
+        "0",
+        "0844",
+        "1",
+        "124",
+        "18",
+        "2",
+        "20",
+        "2023",
+        "2024",
+        "2025",
+        "2956",
+        "3",
+        "382353",
+        "4",
+        "5",
+        "5110021546",
+        "5229",
+        "53",
+        "58",
+        "6",
+        "60",
+        "7",
+        "78",
+        "8",
+        "8609",
+        "87",
+        "88"
+      ],
+      "matched_numbers": [
+        "1",
+        "2"
+      ],
+      "numeric_recall": 1.0,
+      "retrieved_count": 10,
+      "filtered_count": 4,
+      "fallback_triggered": false,
+      "generation": "The two breakthrough transistor and power routing technologies introduced in Intel's **18A/20A process nodes** are:\n\n1. **RibbonFET (Gate-All-Around Transistor)**\n   - **What it does**: RibbonFET is Intel's implementation of a **gate-all-around transistor**, designed to deliver **faster transistor switching speeds** while achieving the **same drive current as multiple fins but in a smaller footprint**. This improves performance and power efficiency by enabling higher transistor density and better control over current flow.\n   - **Source**: [Source 1], [Source 2], [Source 3]\n\n2. **PowerVia (Backside Power Delivery)**\n   - **What it does**: PowerVia is Intel's **industry-first implementation of backside power delivery**, which optimizes signal transmission by **eliminating the need for power routing on the front side of the wafer**. This reduces congestion on the front side, improves signal integrity, and enhances overall chip performance and power efficiency.\n   - **Source**: [Source 1], [Source 2], [Source 3]\n\n---\n### Sources\n| Source ID | chunk_id | fiscal_year | section_name |\n|-----------|-----------|-------------|---------------|\n| Source 1  | 20e60eb3-124f-53c1-8609-ddbc3b0e87f4 | 2024 | Full Document |\n| Source 2  | 382353af-2956-58b5-88d7-5a78ea7de3c8 | 2023 | Full Document |\n| Source 3  | 0844ba0a-cf5e-5229-a6c3-ec5110021546 | 2025 | Full Document |"
+    },
+    {
+      "id": 3,
+      "title": "JPMorgan Chase's 2025 Net Interest Income Drivers",
+      "query": "What was JPMorgan Chase's total Net Interest Income (NII) in 2025, and what were the primary positive and negative drivers of its performance compared to 2024?",
+      "expected_sources": [
+        "jpm-2025"
+      ],
+      "retrieved_sources": [
+        "jpm-2025"
+      ],
+      "matched_sources": [
+        "jpm-2025"
+      ],
+      "source_recall": 1.0,
+      "source_precision": 1.0,
+      "ground_truth_numbers": [
+        "2024",
+        "2025",
+        "3",
+        "95.4"
+      ],
+      "generated_numbers": [
+        "-2025",
+        "0",
+        "1",
+        "13",
+        "1361",
+        "14",
+        "15",
+        "2",
+        "2024",
+        "2025",
+        "21",
+        "23",
+        "2331",
+        "3",
+        "4",
+        "4144",
+        "5",
+        "50",
+        "51",
+        "57",
+        "68749",
+        "7",
+        "8",
+        "80",
+        "85",
+        "86",
+        "9",
+        "907",
+        "95.4",
+        "97"
+      ],
+      "matched_numbers": [
+        "2024",
+        "2025",
+        "3",
+        "95.4"
+      ],
+      "numeric_recall": 1.0,
+      "retrieved_count": 10,
+      "filtered_count": 8,
+      "fallback_triggered": false,
+      "generation": "### Answer:\nJPMorgan Chase's **total Net Interest Income (NII) for 2025 was $95.4 billion**, up **3%** compared to 2024.\n\n#### **Primary Positive Drivers of NII (2025 vs. 2024):**\n1. **Higher Markets NII** \u2013 Contributed to overall NII growth.\n2. **Higher Revolving Balances in Card Services** \u2013 Increased interest income from credit card receivables.\n3. **Higher Wholesale Deposit Balances** \u2013 Enhanced net interest margin from commercial deposits.\n4. **Impact of Investment Securities Activity** \u2013 Positive contribution from securities-related earnings.\n\n#### **Primary Negative Drivers of NII (2025 vs. 2024):**\n1. **Deposit Margin Compression** \u2013 Reduced net interest spread due to lower deposit rates.\n2. **Impact of Lower Rates** \u2013 Decline in interest income from loans and securities due to lower market rates.\n\n---\n### **Sources**\n| **Source ID** | **chunk_id** | **fiscal_year** | **section_name** |\n|--------------|--------------|--------------|----------------|\n| [Source 1] | 13f68749-4144-57a5-a9ce-db0eb14fbdfc | 2025 | Item 15 - Exhibits & Signatures |\n| [Source 4] | 21e97c1e-bc23-5b85-86b3dfb2331a | 2025 | Item 15 - Exhibits & Signatures |\n| [Source 5] | 7ac4fd80-c51b-50ff-8c7f907f1361 | 2025 | Item 1A - Risk Factors |"
+    },
+    {
+      "id": 4,
+      "title": "NVIDIA's Mellanox Acquisition Compliance Issue in China",
+      "query": "What was the preliminary finding published by China's antitrust regulators in September 2025 regarding NVIDIA's Mellanox acquisition?",
+      "expected_sources": [
+        "nvda-2026"
+      ],
+      "retrieved_sources": [],
+      "matched_sources": [],
+      "source_recall": 0.0,
+      "source_precision": 0.0,
+      "ground_truth_numbers": [
+        "15",
+        "2025"
+      ],
+      "generated_numbers": [],
+      "matched_numbers": [],
+      "numeric_recall": 0.0,
+      "retrieved_count": 0,
+      "filtered_count": 0,
+      "fallback_triggered": false,
+      "generation": "",
+      "evaluation_error": "HTTPStatusError: Error response 429 while fetching https://api.mistral.ai/v1/chat/completions: {\"object\":\"error\",\"message\":\"Rate limit exceeded\",\"type\":\"rate_limited\",\"param\":null,\"code\":\"1300\",\"raw_status_code\":429}"
+    },
+    {
+      "id": 5,
+      "title": "NVIDIA's Gross Margin Impact from Low-Yielding Material",
+      "query": "Which specific architecture caused a negative impact on NVIDIA's gross margins in the second quarter of fiscal year 2025 due to low-yielding material?",
+      "expected_sources": [
+        "nvda-2025"
+      ],
+      "retrieved_sources": [],
+      "matched_sources": [],
+      "source_recall": 0.0,
+      "source_precision": 0.0,
+      "ground_truth_numbers": [
+        "2025"
+      ],
+      "generated_numbers": [],
+      "matched_numbers": [],
+      "numeric_recall": 0.0,
+      "retrieved_count": 0,
+      "filtered_count": 0,
+      "fallback_triggered": false,
+      "generation": "",
+      "evaluation_error": "HTTPStatusError: Error response 429 while fetching https://api.mistral.ai/v1/chat/completions: {\"object\":\"error\",\"message\":\"Rate limit exceeded\",\"type\":\"rate_limited\",\"param\":null,\"code\":\"1300\",\"raw_status_code\":429}"
+    },
+    {
+      "id": 6,
+      "title": "Intel's 2024 Non-Cash Asset Impairment for Intel 7",
+      "query": "What was the size of the non-cash asset impairment charge recognized by Intel in the third quarter of 2024, and which manufacturing process node did it primarily target?",
+      "expected_sources": [
+        "intc-2024"
+      ],
+      "retrieved_sources": [],
+      "matched_sources": [],
+      "source_recall": 0.0,
+      "source_precision": 0.0,
+      "ground_truth_numbers": [
+        "2024",
+        "3",
+        "3.3",
+        "7"
+      ],
+      "generated_numbers": [],
+      "matched_numbers": [],
+      "numeric_recall": 0.0,
+      "retrieved_count": 0,
+      "filtered_count": 0,
+      "fallback_triggered": false,
+      "generation": "",
+      "evaluation_error": "HTTPStatusError: Error response 429 while fetching https://api.mistral.ai/v1/chat/completions: {\"object\":\"error\",\"message\":\"Rate limit exceeded\",\"type\":\"rate_limited\",\"param\":null,\"code\":\"1300\",\"raw_status_code\":429}"
+    },
+    {
+      "id": 7,
+      "title": "Boeing's T-7A Red Hawk 2024 Reach-Forward Losses",
+      "query": "What was the total reach-forward loss recorded by Boeing on the T-7A Red Hawk program in 2024, and what was the main cost driver?",
+      "expected_sources": [
+        "ba-2024"
+      ],
+      "retrieved_sources": [],
+      "matched_sources": [],
+      "source_recall": 0.0,
+      "source_precision": 0.0,
+      "ground_truth_numbers": [
+        "1770",
+        "2024",
+        "7"
+      ],
+      "generated_numbers": [],
+      "matched_numbers": [],
+      "numeric_recall": 0.0,
+      "retrieved_count": 0,
+      "filtered_count": 0,
+      "fallback_triggered": false,
+      "generation": "",
+      "evaluation_error": "HTTPStatusError: Error response 429 while fetching https://api.mistral.ai/v1/chat/completions: {\"object\":\"error\",\"message\":\"Rate limit exceeded\",\"type\":\"rate_limited\",\"param\":null,\"code\":\"1300\",\"raw_status_code\":429}"
+    },
+    {
+      "id": 8,
+      "title": "JPMorgan's Acquisition of First Republic Bargain Purchase Gain",
+      "query": "What was the final bargain purchase gain recognized by JPMorgan Chase for the First Republic Bank acquisition, and how much did it change from the preliminary estimate?",
+      "expected_sources": [
+        "jpm-2024",
+        "jpm-2025"
+      ],
+      "retrieved_sources": [],
+      "matched_sources": [],
+      "source_recall": 0.0,
+      "source_precision": 0.0,
+      "ground_truth_numbers": [
+        "103",
+        "2.7",
+        "2.9",
+        "2023",
+        "2024",
+        "2712",
+        "2878",
+        "63"
+      ],
+      "generated_numbers": [],
+      "matched_numbers": [],
+      "numeric_recall": 0.0,
+      "retrieved_count": 0,
+      "filtered_count": 0,
+      "fallback_triggered": false,
+      "generation": "",
+      "evaluation_error": "HTTPStatusError: Error response 429 while fetching https://api.mistral.ai/v1/chat/completions: {\"object\":\"error\",\"message\":\"Rate limit exceeded\",\"type\":\"rate_limited\",\"param\":null,\"code\":\"1300\",\"raw_status_code\":429}"
+    },
+    {
+      "id": 9,
+      "title": "NVIDIA's Useful Life Accounting Estimate Change in FY24",
+      "query": "What was the estimated dollar benefit to NVIDIA's fiscal year 2024 operating income resulting from the change in the useful lives of its server and network equipment in February 2023?",
+      "expected_sources": [
+        "nvda-2023"
+      ],
+      "retrieved_sources": [],
+      "matched_sources": [],
+      "source_recall": 0.0,
+      "source_precision": 0.0,
+      "ground_truth_numbers": [
+        "133",
+        "2024",
+        "3",
+        "4",
+        "5",
+        "7"
+      ],
+      "generated_numbers": [],
+      "matched_numbers": [],
+      "numeric_recall": 0.0,
+      "retrieved_count": 0,
+      "filtered_count": 0,
+      "fallback_triggered": false,
+      "generation": "",
+      "evaluation_error": "HTTPStatusError: Error response 429 while fetching https://api.mistral.ai/v1/chat/completions: {\"object\":\"error\",\"message\":\"Rate limit exceeded\",\"type\":\"rate_limited\",\"param\":null,\"code\":\"1300\",\"raw_status_code\":429}"
+    },
+    {
+      "id": 10,
+      "title": "Intel's Apollo Fab 34 Liquidated Damages Clause",
+      "query": "What is the maximum total amount of delay-related liquidated damages Intel could be required to pay Apollo regarding the construction of Fab 34 in Ireland, and when do these damages begin?",
+      "expected_sources": [
+        "intc-2025"
+      ],
+      "retrieved_sources": [],
+      "matched_sources": [],
+      "source_recall": 0.0,
+      "source_precision": 0.0,
+      "ground_truth_numbers": [
+        "1.1",
+        "2026",
+        "34"
+      ],
+      "generated_numbers": [],
+      "matched_numbers": [],
+      "numeric_recall": 0.0,
+      "retrieved_count": 0,
+      "filtered_count": 0,
+      "fallback_triggered": false,
+      "generation": "",
+      "evaluation_error": "HTTPStatusError: Error response 429 while fetching https://api.mistral.ai/v1/chat/completions: {\"object\":\"error\",\"message\":\"Rate limit exceeded\",\"type\":\"rate_limited\",\"param\":null,\"code\":\"1300\",\"raw_status_code\":429}"
+    },
+    {
+      "id": 11,
+      "title": "Boeing's KC-46A Tanker 2024 Reach-Forward Losses",
+      "query": "What was the total reach-forward loss recognized by Boeing on the KC-46A Tanker program in 2024, and how much of this loss was recorded in the fourth quarter?",
+      "expected_sources": [
+        "ba-2024"
+      ],
+      "retrieved_sources": [],
+      "matched_sources": [],
+      "source_recall": 0.0,
+      "source_precision": 0.0,
+      "ground_truth_numbers": [
+        "2002",
+        "2024",
+        "46",
+        "822"
+      ],
+      "generated_numbers": [],
+      "matched_numbers": [],
+      "numeric_recall": 0.0,
+      "retrieved_count": 0,
+      "filtered_count": 0,
+      "fallback_triggered": false,
+      "generation": "",
+      "evaluation_error": "HTTPStatusError: Error response 429 while fetching https://api.mistral.ai/v1/chat/completions: {\"object\":\"error\",\"message\":\"Rate limit exceeded\",\"type\":\"rate_limited\",\"param\":null,\"code\":\"1300\",\"raw_status_code\":429}"
+    },
+    {
+      "id": 12,
+      "title": "JPMorgan's FDIC Settlement Gain in Q1 2025",
+      "query": "What was the net gain recorded by JPMorgan Chase in the first quarter of 2025 resulting from its settlement agreement with the FDIC regarding outstanding First Republic acquisition items?",
+      "expected_sources": [
+        "jpm-2025"
+      ],
+      "retrieved_sources": [],
+      "matched_sources": [],
+      "source_recall": 0.0,
+      "source_precision": 0.0,
+      "ground_truth_numbers": [
+        "17",
+        "2025",
+        "31",
+        "588",
+        "609"
+      ],
+      "generated_numbers": [],
+      "matched_numbers": [],
+      "numeric_recall": 0.0,
+      "retrieved_count": 0,
+      "filtered_count": 0,
+      "fallback_triggered": false,
+      "generation": "",
+      "evaluation_error": "HTTPStatusError: Error response 429 while fetching https://api.mistral.ai/v1/chat/completions: {\"object\":\"error\",\"message\":\"Rate limit exceeded\",\"type\":\"rate_limited\",\"param\":null,\"code\":\"1300\",\"raw_status_code\":429}"
+    },
+    {
+      "id": 13,
+      "title": "NVIDIA's Goodwill Allocation Across Reporting Units in FY25",
+      "query": "What was the total goodwill allocated to NVIDIA's \"Compute & Networking\" reporting unit as of January 26, 2025?",
+      "expected_sources": [
+        "nvda-2025"
+      ],
+      "retrieved_sources": [],
+      "matched_sources": [],
+      "source_recall": 0.0,
+      "source_precision": 0.0,
+      "ground_truth_numbers": [
+        "2025",
+        "26",
+        "4.8",
+        "4830",
+        "5.2"
+      ],
+      "generated_numbers": [],
+      "matched_numbers": [],
+      "numeric_recall": 0.0,
+      "retrieved_count": 0,
+      "filtered_count": 0,
+      "fallback_triggered": false,
+      "generation": "",
+      "evaluation_error": "HTTPStatusError: Error response 429 while fetching https://api.mistral.ai/v1/chat/completions: {\"object\":\"error\",\"message\":\"Rate limit exceeded\",\"type\":\"rate_limited\",\"param\":null,\"code\":\"1300\",\"raw_status_code\":429}"
+    },
+    {
+      "id": 14,
+      "title": "Intel's Mobileye Goodwill Impairment in 2024",
+      "query": "What was the non-cash goodwill impairment charge recognized by Intel in 2024 for its Mobileye reporting unit, and what is its remaining recorded goodwill?",
+      "expected_sources": [
+        "intc-2024"
+      ],
+      "retrieved_sources": [],
+      "matched_sources": [],
+      "source_recall": 0.0,
+      "source_precision": 0.0,
+      "ground_truth_numbers": [
+        "2.6",
+        "2024",
+        "2613",
+        "28",
+        "3",
+        "8.3",
+        "8306"
+      ],
+      "generated_numbers": [],
+      "matched_numbers": [],
+      "numeric_recall": 0.0,
+      "retrieved_count": 0,
+      "filtered_count": 0,
+      "fallback_triggered": false,
+      "generation": "",
+      "evaluation_error": "HTTPStatusError: Error response 429 while fetching https://api.mistral.ai/v1/chat/completions: {\"object\":\"error\",\"message\":\"Rate limit exceeded\",\"type\":\"rate_limited\",\"param\":null,\"code\":\"1300\",\"raw_status_code\":429}"
+    },
+    {
+      "id": 15,
+      "title": "Boeing's Digital Aviation Solutions Divestiture Gain in 2025",
+      "query": "What was the primary driver of the increase in Boeing Global Services (BGS) earnings from operations in 2025?",
+      "expected_sources": [
+        "ba-2025"
+      ],
+      "retrieved_sources": [],
+      "matched_sources": [],
+      "source_recall": 0.0,
+      "source_precision": 0.0,
+      "ground_truth_numbers": [
+        "2025",
+        "9856"
+      ],
+      "generated_numbers": [],
+      "matched_numbers": [],
+      "numeric_recall": 0.0,
+      "retrieved_count": 0,
+      "filtered_count": 0,
+      "fallback_triggered": false,
+      "generation": "",
+      "evaluation_error": "HTTPStatusError: Error response 429 while fetching https://api.mistral.ai/v1/chat/completions: {\"object\":\"error\",\"message\":\"Rate limit exceeded\",\"type\":\"rate_limited\",\"param\":null,\"code\":\"1300\",\"raw_status_code\":429}"
+    },
+    {
+      "id": 16,
+      "title": "NVIDIA's Multi-Year Graphics Segment Performance",
+      "query": "What were NVIDIA's total segment revenues for the \"Graphics\" segment across the fiscal years 2023, 2024, 2025, and 2026?",
+      "expected_sources": [
+        "nvda-2024",
+        "nvda-2025",
+        "nvda-2026"
+      ],
+      "retrieved_sources": [],
+      "matched_sources": [],
+      "source_recall": 0.0,
+      "source_precision": 0.0,
+      "ground_truth_numbers": [
+        "11906",
+        "13517",
+        "14304",
+        "2023",
+        "2024",
+        "2025",
+        "2026",
+        "22459"
+      ],
+      "generated_numbers": [],
+      "matched_numbers": [],
+      "numeric_recall": 0.0,
+      "retrieved_count": 0,
+      "filtered_count": 0,
+      "fallback_triggered": false,
+      "generation": "",
+      "evaluation_error": "HTTPStatusError: Error response 429 while fetching https://api.mistral.ai/v1/chat/completions: {\"object\":\"error\",\"message\":\"Rate limit exceeded\",\"type\":\"rate_limited\",\"param\":null,\"code\":\"1300\",\"raw_status_code\":429}"
+    },
+    {
+      "id": 17,
+      "title": "Boeing's Commercial Airplanes Revenue & Deliveries Trend (2023\u20132025)",
+      "query": "Trace the trend in Boeing\u2019s Commercial Airplanes (BCA) segment revenue and commercial jet deliveries from 2023 to 2025. What was the core reason for the drop in 2024 and the rebound in 2025?",
+      "expected_sources": [
+        "ba-2023",
+        "ba-2024",
+        "ba-2025"
+      ],
+      "retrieved_sources": [],
+      "matched_sources": [],
+      "source_recall": 0.0,
+      "source_precision": 0.0,
+      "ground_truth_numbers": [
+        "2023",
+        "2024",
+        "2025",
+        "22861",
+        "33901",
+        "348",
+        "41494",
+        "443",
+        "528",
+        "600",
+        "737",
+        "9"
+      ],
+      "generated_numbers": [],
+      "matched_numbers": [],
+      "numeric_recall": 0.0,
+      "retrieved_count": 0,
+      "filtered_count": 0,
+      "fallback_triggered": false,
+      "generation": "",
+      "evaluation_error": "HTTPStatusError: Error response 429 while fetching https://api.mistral.ai/v1/chat/completions: {\"object\":\"error\",\"message\":\"Rate limit exceeded\",\"type\":\"rate_limited\",\"param\":null,\"code\":\"1300\",\"raw_status_code\":429}"
+    },
+    {
+      "id": 18,
+      "title": "Intel's R&D Spending and Operational Cutbacks (2023\u20132025)",
+      "query": "How did Intel's Research and Development (R&D) spending evolve from 2023 to 2025? What operational drivers explained the significant spending shifts in 2025?",
+      "expected_sources": [
+        "intc-2023",
+        "intc-2024",
+        "intc-2025"
+      ],
+      "retrieved_sources": [
+        "intc-2023",
+        "intc-2024",
+        "intc-2025"
+      ],
+      "matched_sources": [
+        "intc-2023",
+        "intc-2024",
+        "intc-2025"
+      ],
+      "source_recall": 1.0,
+      "source_precision": 1.0,
+      "ground_truth_numbers": [
+        "-2025",
+        "13774",
+        "15",
+        "16046",
+        "16546",
+        "2.8",
+        "2023",
+        "2024",
+        "2025"
+      ],
+      "generated_numbers": [
+        "-2023",
+        "0",
+        "00",
+        "0504",
+        "059",
+        "07",
+        "1",
+        "10.5",
+        "13.8",
+        "14",
+        "1555",
+        "16.0",
+        "16.5",
+        "18",
+        "2",
+        "2.2",
+        "2.7",
+        "2023",
+        "2024",
+        "2025",
+        "23.2",
+        "3",
+        "3.1",
+        "4",
+        "416012",
+        "48",
+        "497",
+        "5",
+        "502",
+        "506",
+        "525",
+        "53",
+        "5317",
+        "55",
+        "5695",
+        "6",
+        "6.9",
+        "67",
+        "7",
+        "72",
+        "82",
+        "88",
+        "90257175",
+        "9382",
+        "95",
+        "9631"
+      ],
+      "matched_numbers": [
+        "2023",
+        "2024",
+        "2025"
+      ],
+      "numeric_recall": 0.333,
+      "retrieved_count": 10,
+      "filtered_count": 4,
+      "fallback_triggered": false,
+      "generation": "### **Intel's R&D Spending Evolution (2023\u20132025) and Operational Drivers in 2025**\n\n#### **1. Quantitative Evolution of R&D Spending**\n- **2023**: R&D spending was **$16.0 billion** ([Source 3]).\n- **2024**: R&D spending increased to **$16.5 billion** ([Source 1]).\n- **2025**: R&D spending **decreased to $13.8 billion** ([Source 1]).\n\n#### **2. Operational Drivers of the 2025 Spending Shift**\nThe **$2.7 billion reduction** in R&D spending in 2025 was driven by:\n- **Strategic focus on efficiency and IP reuse**:\n  - Intel prioritized **IP reuse, advanced packaging, and software-first co-design** to optimize R&D investments ([Source 1]).\n  - Emphasis on **heterogeneous computing architectures** and **next-generation process technologies (Intel 18A and Intel 14A)** ([Source 1]).\n\n- **Automation and AI-driven innovation**:\n  - Leveraged **AI-driven design tools** and **ecosystem partnerships** to accelerate development without proportional spending increases ([Source 1]).\n\n- **Cost discipline amid financial challenges**:\n  - The **$3.1 billion impairment charge in Q3 2024** (related to Intel 7 process node) and **restructuring charges ($2.2B in 2025 vs. $6.9B in 2024)** ([Source 2]) suggest a shift toward **operational efficiency** rather than aggressive R&D expansion.\n\n- **Delayed or deferred investments**:\n  - **Project delays in manufacturing expansions** (e.g., Ohio, Germany, Poland) due to reassessment of demand and financial constraints ([Source 4]).\n  - **Reduced capital expenditures** (e.g., $10.5B in 2024 vs. $23.2B in 2023) ([Source 4]) may have indirectly influenced R&D prioritization.\n\n#### **3. What Remains Unanswered**\n- **Specific allocation shifts** (e.g., whether AI, packaging, or process tech saw disproportionate cuts).\n- **Impact of acquisitions/licensing** (mentioned in [Source 1] but not quantified).\n- **Long-term R&D pipeline adjustments** (e.g., whether 2025 cuts reflect a temporary reallocation or a structural shift).\n\n---\n### **Sources**\n| **Source ID**       | **chunk_id**                                      | **fiscal_year** | **section_name**               |\n|---------------------|--------------------------------------------------|----------------|-------------------------------|\n| [Source 1]         | 0a502f07-5e55-525f-a059-48a0504cd7d5           | 2025           | Full Document                 |\n| [Source 2]         | afd00ea2-1555-5317-9631-416012de3ac1           | 2025           | Full Document                 |\n| [Source 3]         | 506b0e88-4f72-53d7-9382-90257175b497           | 2023           | Full Document                 |\n| [Source 4]         | b7c82e67-6dec-5695-aeb5-a95e6c7e6f5b           | 2024           | Full Document                 |"
+    },
+    {
+      "id": 19,
+      "title": "The Financial Impact of Geopolitical Export Controls on NVIDIA's Chinese Data Center Market",
+      "query": "How did U.S. export controls alter NVIDIA's Data Center revenue exposure in China from Fiscal Year 2023 to Fiscal Year 2026? What was the eventual competitive outcome?",
+      "expected_sources": [
+        "nvda-2024",
+        "nvda-2025",
+        "nvda-2026"
+      ],
+      "retrieved_sources": [
+        "nvda-2023",
+        "nvda-2024",
+        "nvda-2025",
+        "nvda-2026"
+      ],
+      "matched_sources": [
+        "nvda-2024",
+        "nvda-2025",
+        "nvda-2026"
+      ],
+      "source_recall": 1.0,
+      "source_precision": 0.75,
+      "ground_truth_numbers": [
+        "100",
+        "14",
+        "19",
+        "200",
+        "2023",
+        "2024",
+        "2026"
+      ],
+      "generated_numbers": [
+        "0725",
+        "1",
+        "10",
+        "100",
+        "13",
+        "1346",
+        "14",
+        "19",
+        "2",
+        "20",
+        "200",
+        "2023",
+        "2024",
+        "2025",
+        "2026",
+        "24",
+        "25",
+        "2996",
+        "3",
+        "4",
+        "4.5",
+        "40",
+        "4090",
+        "46",
+        "463",
+        "5",
+        "51",
+        "53",
+        "55",
+        "6",
+        "60",
+        "63",
+        "67",
+        "7",
+        "7454",
+        "75",
+        "8",
+        "800",
+        "8344865",
+        "9",
+        "98"
+      ],
+      "matched_numbers": [
+        "100",
+        "14",
+        "19",
+        "200",
+        "2023",
+        "2024",
+        "2026"
+      ],
+      "numeric_recall": 1.0,
+      "retrieved_count": 10,
+      "filtered_count": 10,
+      "fallback_triggered": false,
+      "generation": "### **Impact of U.S. Export Controls on NVIDIA\u2019s Data Center Revenue Exposure in China (FY 2023\u2013FY 2026)**\n\n#### **1. Revenue Exposure Decline in China**\n- **FY 2023**: China accounted for **19% of NVIDIA\u2019s Data Center revenue** [Source 7].\n- **FY 2024**: Due to U.S. export controls, China\u2019s share **dropped to 14%** [Source 7].\n- **FY 2025**: China\u2019s Data Center revenue remained in a **\"mid-single digit percentage\"** (~5\u20139%) [Source 7].\n- **FY 2026**: NVIDIA was **\"effectively foreclosed from competing in China\u2019s data center computing/compute market\"** [Source 1], with no meaningful revenue contribution from high-end products (e.g., H100, H200).\n\n#### **2. Key Export Control Milestones & Revenue Impact**\n- **Q3 2023**: U.S. imposed licensing requirements on **A100, H100, and related systems** for China [Source 2, Source 3, Source 4, Source 8].\n- **Oct 2023**: Expanded controls to **A800, H800, L40S, RTX 4090**, and future high-performance chips [Source 2, Source 3, Source 4, Source 5].\n- **Apr 2025**: **H20** required a license for China, leading to a **$4.5B inventory charge** in Q1 FY 2026 due to diminished demand [Source 1, Source 6].\n- **Aug 2025**: Limited **$60M H20 revenue** under restricted licenses [Source 1, Source 6].\n- **Feb 2026**: **H200** received limited licensing approval, but **no revenue generated yet** [Source 1, Source 6].\n\n#### **3. Competitive Outcome**\n- **Market Share Loss**: NVIDIA\u2019s inability to supply high-end GPUs to China allowed competitors (e.g., **Chinese, European, and Israeli semiconductor firms**) to gain market share [Source 1, Source 2, Source 5, Source 9].\n- **Ecosystem Shift**: Competitors built **larger developer and customer ecosystems**, weakening NVIDIA\u2019s global position [Source 1].\n- **Regulatory & Compliance Burdens**: Licensing delays, tariffs (e.g., **25% on H200 imports**), and compliance costs **disadvantaged NVIDIA** vs. competitors [Source 1, Source 6, Source 9].\n- **Customer Migration**: Chinese customers and governments **prioritized alternatives** to avoid U.S. restrictions [Source 1, Source 5, Source 9].\n\n---\n\n### **### Sources**\n| **Source ID** | **chunk_id** | **fiscal_year** | **section_name** |\n|--------------|--------------|----------------|------------------|\n| [Source 1]   | 67a2996a-2a9c-5fdc-98ab-463b14aef20b | 2026 | Item 1A - Risk Factors |\n| [Source 2]   | ac7a3a75-1346-5fdc-98ab-463b14aef20c | 2025 | Item 7 - MD&A |\n| [Source 3]   | e0725b13-ad63-53c4-98ab-463b14aef20d | 2024 | Item 7 - MD&A |\n| [Source 6]   | b8344865-3b24-55c4-98ab-463b14aef20e | 2026 | Item 7 - MD&A |\n| [Source 7]   | 10ce7454-3a46-51c4-98ab-463b14aef20f | 2024 | Item 1A - Risk Factors |"
+    },
+    {
+      "id": 20,
+      "title": "JPMorgan Chase's Asset Expansion and Balance Sheet Resiliency (2023\u20132025)",
+      "query": "Track JPMorgan Chase\u2019s period-end total assets, stockholders' equity, and total deposits across 2023, 2024, and 2025.",
+      "expected_sources": [
+        "jpm-2023",
+        "jpm-2024",
+        "jpm-2025"
+      ],
+      "retrieved_sources": [],
+      "matched_sources": [],
+      "source_recall": 0.0,
+      "source_precision": 0.0,
+      "ground_truth_numbers": [
+        "2.40",
+        "2.41",
+        "2.56",
+        "2023",
+        "2024",
+        "2025",
+        "2400749",
+        "2406036",
+        "2559271",
+        "3.9",
+        "327.9",
+        "327878",
+        "344.8",
+        "344834",
+        "362.4",
+        "362382",
+        "3875393",
+        "4.0",
+        "4.4",
+        "4008610",
+        "4364557"
+      ],
+      "generated_numbers": [],
+      "matched_numbers": [],
+      "numeric_recall": 0.0,
+      "retrieved_count": 0,
+      "filtered_count": 0,
+      "fallback_triggered": false,
+      "generation": "",
+      "evaluation_error": "HTTPStatusError: Error response 429 while fetching https://api.mistral.ai/v1/chat/completions: {\"object\":\"error\",\"message\":\"Rate limit exceeded\",\"type\":\"rate_limited\",\"param\":null,\"code\":\"1300\",\"raw_status_code\":429}"
+    },
+    {
+      "id": 21,
+      "title": "Intel's Consolidated Revenues vs. Intel Foundry Segment Losses (2023\u20132025)",
+      "query": "Compare Intel's Consolidated Net Revenue against the Segment Operating Losses of the \"Intel Foundry\" business for the years 2023, 2024, and 2025.",
+      "expected_sources": [
+        "intc-2023",
+        "intc-2024",
+        "intc-2025"
+      ],
+      "retrieved_sources": [],
+      "matched_sources": [],
+      "source_recall": 0.0,
+      "source_precision": 0.0,
+      "ground_truth_numbers": [
+        "10318",
+        "13291",
+        "2023",
+        "2024",
+        "2025",
+        "3.3",
+        "38",
+        "52853",
+        "53101",
+        "54228",
+        "58",
+        "7",
+        "7083",
+        "77"
+      ],
+      "generated_numbers": [],
+      "matched_numbers": [],
+      "numeric_recall": 0.0,
+      "retrieved_count": 0,
+      "filtered_count": 0,
+      "fallback_triggered": false,
+      "generation": "",
+      "evaluation_error": "HTTPStatusError: Error response 429 while fetching https://api.mistral.ai/v1/chat/completions: {\"object\":\"error\",\"message\":\"Rate limit exceeded\",\"type\":\"rate_limited\",\"param\":null,\"code\":\"1300\",\"raw_status_code\":429}"
+    },
+    {
+      "id": 22,
+      "title": "Boeing's Multi-Year Reach-Forward Losses on the VC-25B Program",
+      "query": "Trace the reach-forward loss adjustments made by Boeing on the VC-25B Presidential Aircraft program across the years 2023, 2024, and 2025.",
+      "expected_sources": [
+        "ba-2023",
+        "ba-2024",
+        "ba-2025"
+      ],
+      "retrieved_sources": [],
+      "matched_sources": [],
+      "source_recall": 0.0,
+      "source_precision": 0.0,
+      "ground_truth_numbers": [
+        "2023",
+        "2024",
+        "2025",
+        "25",
+        "379",
+        "482",
+        "60"
+      ],
+      "generated_numbers": [],
+      "matched_numbers": [],
+      "numeric_recall": 0.0,
+      "retrieved_count": 0,
+      "filtered_count": 0,
+      "fallback_triggered": false,
+      "generation": "",
+      "evaluation_error": "HTTPStatusError: Error response 429 while fetching https://api.mistral.ai/v1/chat/completions: {\"object\":\"error\",\"message\":\"Rate limit exceeded\",\"type\":\"rate_limited\",\"param\":null,\"code\":\"1300\",\"raw_status_code\":429}"
+    },
+    {
+      "id": 23,
+      "title": "Intel's Segment Revenue Trend for Client Computing (CCG) vs. DCAI (2023\u20132025)",
+      "query": "Trace the segment revenue trends for Intel's Client Computing Group (CCG) and Data Center and AI (DCAI) segments from 2023 to 2025.",
+      "expected_sources": [
+        "intc-2023",
+        "intc-2024",
+        "intc-2025"
+      ],
+      "retrieved_sources": [],
+      "matched_sources": [],
+      "source_recall": 0.0,
+      "source_precision": 0.0,
+      "ground_truth_numbers": [
+        "15980",
+        "16125",
+        "16919",
+        "2023",
+        "2024",
+        "2025",
+        "32228",
+        "32305",
+        "33346"
+      ],
+      "generated_numbers": [],
+      "matched_numbers": [],
+      "numeric_recall": 0.0,
+      "retrieved_count": 0,
+      "filtered_count": 0,
+      "fallback_triggered": false,
+      "generation": "",
+      "evaluation_error": "HTTPStatusError: Error response 429 while fetching https://api.mistral.ai/v1/chat/completions: {\"object\":\"error\",\"message\":\"Rate limit exceeded\",\"type\":\"rate_limited\",\"param\":null,\"code\":\"1300\",\"raw_status_code\":429}"
+    },
+    {
+      "id": 24,
+      "title": "Boeing's R&D Spending Trajectory (2023\u20132025)",
+      "query": "Trace Boeing's total Research and Development (R&D) expense from 2023 to 2025. What segment drove the shifts?",
+      "expected_sources": [
+        "ba-2023",
+        "ba-2024",
+        "ba-2025"
+      ],
+      "retrieved_sources": [],
+      "matched_sources": [],
+      "source_recall": 0.0,
+      "source_precision": 0.0,
+      "ground_truth_numbers": [
+        "2023",
+        "2024",
+        "2025",
+        "2036",
+        "2202",
+        "2386"
+      ],
+      "generated_numbers": [],
+      "matched_numbers": [],
+      "numeric_recall": 0.0,
+      "retrieved_count": 0,
+      "filtered_count": 0,
+      "fallback_triggered": false,
+      "generation": "",
+      "evaluation_error": "HTTPStatusError: Error response 429 while fetching https://api.mistral.ai/v1/chat/completions: {\"object\":\"error\",\"message\":\"Rate limit exceeded\",\"type\":\"rate_limited\",\"param\":null,\"code\":\"1300\",\"raw_status_code\":429}"
+    },
+    {
+      "id": 25,
+      "title": "NVIDIA's Gross Margin Trajectory (FY 2024\u2013FY 2026)",
+      "query": "Track the gross margin percentage of NVIDIA across the fiscal years 2024, 2025, and 2026.",
+      "expected_sources": [
+        "nvda-2024",
+        "nvda-2025",
+        "nvda-2026"
+      ],
+      "retrieved_sources": [],
+      "matched_sources": [],
+      "source_recall": 0.0,
+      "source_precision": 0.0,
+      "ground_truth_numbers": [
+        "2024",
+        "2025",
+        "2026",
+        "72.7",
+        "75.3",
+        "76.2"
+      ],
+      "generated_numbers": [],
+      "matched_numbers": [],
+      "numeric_recall": 0.0,
+      "retrieved_count": 0,
+      "filtered_count": 0,
+      "fallback_triggered": false,
+      "generation": "",
+      "evaluation_error": "HTTPStatusError: Error response 429 while fetching https://api.mistral.ai/v1/chat/completions: {\"object\":\"error\",\"message\":\"Rate limit exceeded\",\"type\":\"rate_limited\",\"param\":null,\"code\":\"1300\",\"raw_status_code\":429}"
+    },
+    {
+      "id": 26,
+      "title": "JPMorgan Chase's Consolidated GAAP Net Income Trend (2023\u20132025)",
+      "query": "What was JPMorgan Chase's consolidated GAAP net income in 2023, 2024, and 2025?",
+      "expected_sources": [
+        "jpm-2023",
+        "jpm-2024",
+        "jpm-2025"
+      ],
+      "retrieved_sources": [],
+      "matched_sources": [],
+      "source_recall": 0.0,
+      "source_precision": 0.0,
+      "ground_truth_numbers": [
+        "18",
+        "2023",
+        "2024",
+        "2025",
+        "49552",
+        "58471",
+        "6",
+        "62120"
+      ],
+      "generated_numbers": [],
+      "matched_numbers": [],
+      "numeric_recall": 0.0,
+      "retrieved_count": 0,
+      "filtered_count": 0,
+      "fallback_triggered": false,
+      "generation": "",
+      "evaluation_error": "HTTPStatusError: Error response 429 while fetching https://api.mistral.ai/v1/chat/completions: {\"object\":\"error\",\"message\":\"Rate limit exceeded\",\"type\":\"rate_limited\",\"param\":null,\"code\":\"1300\",\"raw_status_code\":429}"
+    },
+    {
+      "id": 27,
+      "title": "Intel's Consolidated Gross Profit Trend (2023\u20132025)",
+      "query": "Trace the trend of Intel's consolidated gross profit from 2023 to 2025.",
+      "expected_sources": [
+        "intc-2023",
+        "intc-2024",
+        "intc-2025"
+      ],
+      "retrieved_sources": [],
+      "matched_sources": [],
+      "source_recall": 0.0,
+      "source_precision": 0.0,
+      "ground_truth_numbers": [
+        "-32.7",
+        "-34.8",
+        "-40.0",
+        "17.3",
+        "18.4",
+        "20",
+        "2023",
+        "2024",
+        "2025",
+        "21.7",
+        "3.3",
+        "6",
+        "7",
+        "950"
+      ],
+      "generated_numbers": [],
+      "matched_numbers": [],
+      "numeric_recall": 0.0,
+      "retrieved_count": 0,
+      "filtered_count": 0,
+      "fallback_triggered": false,
+      "generation": "",
+      "evaluation_error": "HTTPStatusError: Error response 429 while fetching https://api.mistral.ai/v1/chat/completions: {\"object\":\"error\",\"message\":\"Rate limit exceeded\",\"type\":\"rate_limited\",\"param\":null,\"code\":\"1300\",\"raw_status_code\":429}"
+    },
+    {
+      "id": 28,
+      "title": "Boeing's Total Backlog Value and Distribution (2023\u20132025)",
+      "query": "Trace Boeing's year-end total backlog value and the portion allocated to Commercial Airplanes (BCA) from 2023 to 2025.",
+      "expected_sources": [
+        "ba-2023",
+        "ba-2024",
+        "ba-2025"
+      ],
+      "retrieved_sources": [],
+      "matched_sources": [],
+      "source_recall": 0.0,
+      "source_precision": 0.0,
+      "ground_truth_numbers": [
+        "2023",
+        "2024",
+        "2025",
+        "435175",
+        "438205",
+        "440507",
+        "520195",
+        "521336",
+        "525410"
+      ],
+      "generated_numbers": [],
+      "matched_numbers": [],
+      "numeric_recall": 0.0,
+      "retrieved_count": 0,
+      "filtered_count": 0,
+      "fallback_triggered": false,
+      "generation": "",
+      "evaluation_error": "HTTPStatusError: Error response 429 while fetching https://api.mistral.ai/v1/chat/completions: {\"object\":\"error\",\"message\":\"Rate limit exceeded\",\"type\":\"rate_limited\",\"param\":null,\"code\":\"1300\",\"raw_status_code\":429}"
+    },
+    {
+      "id": 29,
+      "title": "JPMorgan Chase's Allowance for Credit Losses (2023\u20132025)",
+      "query": "What was JPMorgan Chase's period-end allowance for credit losses across 2023, 2024, and 2025?",
+      "expected_sources": [
+        "jpm-2023",
+        "jpm-2024",
+        "jpm-2025"
+      ],
+      "retrieved_sources": [],
+      "matched_sources": [],
+      "source_recall": 0.0,
+      "source_precision": 0.0,
+      "ground_truth_numbers": [
+        "15.8",
+        "16.8",
+        "17.6",
+        "2023",
+        "2024",
+        "2025"
+      ],
+      "generated_numbers": [],
+      "matched_numbers": [],
+      "numeric_recall": 0.0,
+      "retrieved_count": 0,
+      "filtered_count": 0,
+      "fallback_triggered": false,
+      "generation": "",
+      "evaluation_error": "HTTPStatusError: Error response 429 while fetching https://api.mistral.ai/v1/chat/completions: {\"object\":\"error\",\"message\":\"Rate limit exceeded\",\"type\":\"rate_limited\",\"param\":null,\"code\":\"1300\",\"raw_status_code\":429}"
+    },
+    {
+      "id": 30,
+      "title": "NVIDIA's Capital Expenditures and Land Additions (FY 2024\u2013FY 2026)",
+      "query": "Track NVIDIA's total purchases of property and equipment (CapEx) across fiscal years 2024, 2025, and 2026.",
+      "expected_sources": [
+        "nvda-2024",
+        "nvda-2025",
+        "nvda-2026"
+      ],
+      "retrieved_sources": [
+        "nvda-2023",
+        "nvda-2024",
+        "nvda-2025",
+        "nvda-2026"
+      ],
+      "matched_sources": [
+        "nvda-2024",
+        "nvda-2025",
+        "nvda-2026"
+      ],
+      "source_recall": 1.0,
+      "source_precision": 0.75,
+      "ground_truth_numbers": [
+        "1053",
+        "1280",
+        "2024",
+        "2025",
+        "2026",
+        "2845"
+      ],
+      "generated_numbers": [
+        "0",
+        "078",
+        "0859",
+        "1",
+        "1.10",
+        "1.30",
+        "15",
+        "170",
+        "2",
+        "20",
+        "2023",
+        "2024",
+        "2025",
+        "2026",
+        "28",
+        "3",
+        "3.5",
+        "320",
+        "33",
+        "4",
+        "4.0",
+        "5",
+        "51",
+        "525",
+        "5378",
+        "54",
+        "579",
+        "58",
+        "596",
+        "6",
+        "612",
+        "64080",
+        "65",
+        "7",
+        "8",
+        "80",
+        "820",
+        "86710",
+        "87",
+        "9",
+        "909",
+        "934723"
+      ],
+      "matched_numbers": [
+        "2024",
+        "2025",
+        "2026"
+      ],
+      "numeric_recall": 0.5,
+      "retrieved_count": 10,
+      "filtered_count": 4,
+      "fallback_triggered": false,
+      "generation": "Based on the provided sources, here is the available information on NVIDIA's **total purchases of property and equipment (CapEx)** for fiscal years **2024, 2025, and 2026**:\n\n### **Fiscal Year 2024**\n- **Expected CapEx (property and equipment):** **$1.10 billion to $1.30 billion** ([Source 2]).\n- **Actual CapEx (property and equipment acquired but not paid for):** **$170 million** ([Source 3]).\n- **Actual CapEx (property and equipment acquired by assuming liabilities):** **$170 million** ([Source 3]).\n- **No explicit actual CapEx figure is provided for 2024 in the sources**, but the **expected range** is $1.10B\u2013$1.30B.\n\n### **Fiscal Year 2025**\n- **Expected CapEx (property and equipment):** **$3.5 billion to $4.0 billion** ([Source 1]).\n- **Actual CapEx (property and equipment acquired but not paid for):** **$525 million** ([Source 3]).\n- **Actual CapEx (property and equipment acquired by assuming liabilities):** **$525 million** ([Source 3]).\n- **No explicit actual CapEx figure is provided for 2025 in the sources**, but the **expected range** is $3.5B\u2013$4.0B.\n\n### **Fiscal Year 2026**\n- **Actual CapEx (property and equipment acquired but not paid for):** **$820 million** ([Source 4]).\n- **Actual CapEx (property and equipment acquired by assuming liabilities):** **$820 million** ([Source 4]).\n- **No explicit expected CapEx range is provided for 2026**, but the **actual CapEx** appears to be **$820 million** (based on \"acquired but not paid for\" and \"acquired by assuming liabilities\").\n\n### **Summary of Known Data**\n| Fiscal Year | Expected CapEx (Range) | Actual CapEx (Reported) |\n|-------------|------------------------|--------------------------|\n| **2024**    | $1.10B \u2013 $1.30B        | **$170M** (acquired but not paid for) |\n| **2025**    | $3.5B \u2013 $4.0B          | **$525M** (acquired but not paid for) |\n| **2026**    | **Not provided**       | **$820M** (acquired but not paid for) |\n\n### **What Remains Unanswered**\n- **Actual total CapEx (cash paid) for 2024 and 2025** is not explicitly stated in the sources.\n- **Expected CapEx for 2026** is not provided.\n- The **\"acquired but not paid for\"** and **\"acquired by assuming liabilities\"** figures may not represent the full CapEx expenditure for each year.\n\n---\n### **Sources**\n```\n[Source 1] | chunk_id=a6f54dda-2eb2-5378-9b28-3b320d934723 | fiscal_year=2024 | section=Item 7 - MD&A\n[Source 2] | chunk_id=b6f51b65-6d87-5c80-b909-5e1ec612f2c7 | fiscal_year=2023 | section=Item 7 - MD&A\n[Source 3] | chunk_id=c078fd58-bda0-579f-abdd-0859bb0da0ae | fiscal_year=2025 | section=Item 15 - Exhibits & Signatures\n[Source 4] | chunk_id=64080ced-33f6-596e-8bb5-d86710c9fd20 | fiscal_year=2026 | section=Item 15 - Exhibits & Signatures\n```"
+    },
+    {
+      "id": 31,
+      "title": "Fabless vs. IDM 2.0 Semiconductor Business Models (NVIDIA vs. Intel)",
+      "query": "Contrast how NVIDIA and Intel describe their core manufacturing strategies and supply chain dependencies in their respective 2025/2026 reports.",
+      "expected_sources": [
+        "intc-2025",
+        "nvda-2025",
+        "nvda-2026"
+      ],
+      "retrieved_sources": [
+        "intc-2023",
+        "intc-2024",
+        "intc-2025"
+      ],
+      "matched_sources": [
+        "intc-2025"
+      ],
+      "source_recall": 0.333,
+      "source_precision": 0.333,
+      "ground_truth_numbers": [
+        "14",
+        "2.0"
+      ],
+      "generated_numbers": [
+        "-2025",
+        "0",
+        "0844",
+        "1",
+        "100",
+        "10021546",
+        "107",
+        "13",
+        "14",
+        "18",
+        "2",
+        "2.0",
+        "2024",
+        "2025",
+        "2026",
+        "3",
+        "3.3",
+        "38",
+        "4",
+        "49",
+        "5",
+        "50",
+        "521",
+        "5229",
+        "6",
+        "60",
+        "6483",
+        "663",
+        "69",
+        "7",
+        "775",
+        "78",
+        "8",
+        "849",
+        "86",
+        "8731",
+        "88",
+        "9",
+        "94",
+        "950",
+        "96",
+        "967"
+      ],
+      "matched_numbers": [
+        "14",
+        "2.0"
+      ],
+      "numeric_recall": 1.0,
+      "retrieved_count": 10,
+      "filtered_count": 8,
+      "fallback_triggered": false,
+      "generation": "### **Comparison of NVIDIA and Intel\u2019s Core Manufacturing Strategies and Supply Chain Dependencies (2025/2026)**\n\n#### **1. Intel\u2019s Manufacturing Strategy**\nIntel\u2019s strategy is centered on **vertical integration** (IDM 2.0) with a focus on **leading-edge in-house manufacturing**, **advanced packaging**, and **external foundry expansion** to offset capital costs. Key elements include:\n\n- **Leading-Edge Process Technology Development**:\n  - Intel prioritizes **in-house R&D and manufacturing** of advanced nodes, including **Intel 18A (RibbonFET + PowerVia)** and **Intel 14A (high-NA EUV)**.\n  - **Intel 18A** is now in high-volume production (2025) and is expected to serve multiple generations of client/server CPUs.\n  - **Intel 14A** is being developed but requires **external foundry customers** to justify its economic viability. If no significant customer is secured, Intel may **pause or discontinue** Intel 14A and shift to third-party foundries (e.g., TSMC) for future nodes beyond **Intel 18A-P** [Source 1, Source 2].\n\n- **Disaggregated Architecture & Advanced Packaging**:\n  - Intel uses **chiplet-based designs** (e.g., **EMIB, Foveros**) to optimize performance, yield, and flexibility.\n  - **Advanced packaging** (e.g., **Foveros Direct, EMIB-T**) enables heterogeneous integration of tiles manufactured on different nodes [Source 2].\n\n- **Supply Chain & Manufacturing Dependencies**:\n  - **Primary reliance on in-house fabs** (U.S., Ireland, Israel, Arizona) for leading-edge nodes.\n  - **Strategic use of third-party foundries** (e.g., TSMC) for specific tiles or products where advantageous for cost/performance [Source 2].\n  - **Supply chain risks** include:\n    - **Sole-source dependencies** (e.g., ASML for EUV lithography).\n    - **Geopolitical risks** (e.g., rare earth minerals from China).\n    - **Advanced packaging material shortages** (e.g., substrates) [Source 3, Source 8].\n\n- **Foundry Expansion Strategy**:\n  - Intel is **transitioning to a customer-centric foundry model** to monetize excess capacity and justify R&D costs.\n  - **Intel 18A** is being positioned as the first major foundry node for government/commercial customers.\n  - **Intel 14A** is explicitly designed for external customers but faces uncertainty due to lack of commitments [Source 1, Source 2].\n\n- **Capital & Risk Management**:\n  - **Disciplined capital spending** (e.g., slowed Ohio fab construction, discontinued Germany/Poland expansions).\n  - **Potential impairments** if demand for leading-edge nodes declines (e.g., $950M in 2025, $3.3B in 2024) [Source 1, Source 7].\n\n---\n\n#### **2. NVIDIA\u2019s Manufacturing Strategy (Inferred from Context)**\n*(Note: The provided sources do not explicitly detail NVIDIA\u2019s 2025/2026 manufacturing strategy. However, based on broader industry context and Intel\u2019s references to NVIDIA, we can infer the following from Intel\u2019s perspective:)*\n\n- **Primary Use of Third-Party Foundries**:\n  - Intel acknowledges NVIDIA\u2019s **success in leveraging TSMC for leading-edge GPU manufacturing** (e.g., Hopper, Blackwell architectures).\n  - NVIDIA\u2019s **disaggregated approach** (e.g., chiplet-based GPUs) contrasts with Intel\u2019s historical monolithic designs [Source 7].\n\n- **Supply Chain & Manufacturing Dependencies**:\n  - **Heavy reliance on TSMC** for advanced nodes (e.g., 4nm, 3nm).\n  - **Lower capital intensity** compared to Intel\u2019s in-house node development.\n  - **Faster time-to-market** due to foundry partnerships, allowing NVIDIA to lead in AI acceleration [Source 7].\n\n- **Strategic Partnerships**:\n  - Intel highlights a **2025 partnership with NVIDIA** to co-develop **custom x86 + AI-accelerated products** (e.g., combining Intel CPUs with NVIDIA GPUs/IPUs) [Source 1].\n  - This suggests NVIDIA\u2019s **supply chain is more flexible** (foundry-agnostic) compared to Intel\u2019s vertically integrated model.\n\n---\n\n### **Key Contrasts**\n| **Aspect**               | **Intel**                                                                 | **NVIDIA (Inferred)**                                                                 |\n|--------------------------|---------------------------------------------------------------------------|--------------------------------------------------------------------------------------|\n| **Manufacturing Model**  | **IDM 2.0**: Vertical integration with in-house R&D/manufacturing.       | **Foundry-dependent**: Primarily uses TSMC for leading-edge nodes.                   |\n| **Process Technology**   | **Intel 18A (RibbonFET, PowerVia), Intel 14A (high-NA EUV)**.           | **TSMC 4nm/3nm**: Leverages foundry leadership without in-house node development.   |\n| **Supply Chain Risk**    | **High**: Sole-source EUV tools (ASML), geopolitical dependencies.       | **Moderate**: Relies on TSMC but benefits from foundry diversification.              |\n| **Advanced Packaging**   | **Chiplets (EMIB, Foveros)**: Disaggregated designs for flexibility.     | **Chiplet-based GPUs**: E.g., Blackwell architecture with TSMC-manufactured tiles.  |\n| **Foundry Strategy**     | **Expanding external foundry business** to offset R&D costs.            | **No foundry business**: Focuses on design, not manufacturing.                       |\n| **Capital Intensity**     | **High**: $100B+ in PP&E, risk of impairments if demand declines.       | **Lower**: Outsourced manufacturing reduces capital exposure.                         |\n| **Partnerships**         | **Co-development with NVIDIA** (e.g., x86 + AI accelerators).           | **Strategic collaborations** (e.g., with Intel, cloud providers).                    |\n\n---\n\n### **What Remains Unanswered**\n- **NVIDIA\u2019s 2025/2026 supply chain specifics** (e.g., exact foundry dependencies, packaging strategies) are not provided in the sources.\n- **Quantitative data on NVIDIA\u2019s manufacturing costs/yields** (e.g., comparison to Intel\u2019s $950M 2025 impairments).\n- **NVIDIA\u2019s internal fab investments** (if any) beyond TSMC partnerships.\n\n---\n### **Sources**\n| **Source ID**       | **chunk_id**                          | **fiscal_year** | **section_name**               |\n|---------------------|---------------------------------------|-----------------|--------------------------------|\n| Source 1           | 0844ba0a-cf5e-5229-a6c3-10021546    | 2025            | Full Document                  |\n| Source 2           | d60d49d3-9f50-b967-0b9a6c78ad9d     | 2025            | Full Document                  |\n| Source 3           | 9f69f38d-bb13-5a6f-b849-d5e1e88cfea3| 2025            | Full Document                  |\n| Source 7           | edbbbba3-efda-5d2f-96e1-f6483d663d1d| 2025            | Risk Factors                    |\n| Source 8           | ed107fac-8731-521a-b4b0-775f94cce5da| 2024            | Supply Chain Risks             |"
+    },
+    {
+      "id": 32,
+      "title": "Heavy Industrial Infrastructure CapEx vs. High-Tech AI R&D (Boeing vs. NVIDIA)",
+      "query": "Contrast Boeing's total 2025 capital expenditures across all operating segments with NVIDIA's total R&D expenses for Fiscal Year 2026 (calendar year 2025). What does this illustrate about their capital structure?",
+      "expected_sources": [
+        "ba-2025",
+        "nvda-2026"
+      ],
+      "retrieved_sources": [],
+      "matched_sources": [],
+      "source_recall": 0.0,
+      "source_precision": 0.0,
+      "ground_truth_numbers": [
+        "1756",
+        "18.5",
+        "18497",
+        "187",
+        "2.94",
+        "2025",
+        "2026",
+        "2942",
+        "373",
+        "6.2",
+        "626"
+      ],
+      "generated_numbers": [],
+      "matched_numbers": [],
+      "numeric_recall": 0.0,
+      "retrieved_count": 0,
+      "filtered_count": 0,
+      "fallback_triggered": false,
+      "generation": "",
+      "evaluation_error": "HTTPStatusError: Error response 429 while fetching https://api.mistral.ai/v1/chat/completions: {\"object\":\"error\",\"message\":\"Rate limit exceeded\",\"type\":\"rate_limited\",\"param\":null,\"code\":\"1300\",\"raw_status_code\":429}"
+    },
+    {
+      "id": 33,
+      "title": "Anatomy of an Unfavorable Year: Drivers of Massive 2024 Net Losses (Intel vs. Boeing)",
+      "query": "Both Intel and Boeing reported catastrophic net losses in their 2024 10-K filings. Compare and contrast the primary asset-level and operational \"unfavorable drivers\" that forced these losses.",
+      "expected_sources": [
+        "ba-2024",
+        "intc-2024"
+      ],
+      "retrieved_sources": [],
+      "matched_sources": [],
+      "source_recall": 0.0,
+      "source_precision": 0.0,
+      "ground_truth_numbers": [
+        "-2024",
+        "11817",
+        "19233",
+        "3.1",
+        "3.3",
+        "4079",
+        "443",
+        "46",
+        "5013",
+        "7",
+        "737",
+        "751",
+        "767",
+        "777",
+        "9",
+        "9.9"
+      ],
+      "generated_numbers": [],
+      "matched_numbers": [],
+      "numeric_recall": 0.0,
+      "retrieved_count": 0,
+      "filtered_count": 0,
+      "fallback_triggered": false,
+      "generation": "",
+      "evaluation_error": "HTTPStatusError: Error response 429 while fetching https://api.mistral.ai/v1/chat/completions: {\"object\":\"error\",\"message\":\"Rate limit exceeded\",\"type\":\"rate_limited\",\"param\":null,\"code\":\"1300\",\"raw_status_code\":429}"
+    },
+    {
+      "id": 34,
+      "title": "Artificial Intelligence as an Operational Opportunity vs. Operational Risk (Intel vs. JPMorgan Chase)",
+      "query": "How do Intel and JPMorgan Chase differ in their 2025 disclosures regarding the impact of Artificial Intelligence (AI) on their corporate stability?",
+      "expected_sources": [
+        "intc-2025",
+        "jpm-2025"
+      ],
+      "retrieved_sources": [],
+      "matched_sources": [],
+      "source_recall": 0.0,
+      "source_precision": 0.0,
+      "ground_truth_numbers": [
+        "-2",
+        "10",
+        "3",
+        "86"
+      ],
+      "generated_numbers": [],
+      "matched_numbers": [],
+      "numeric_recall": 0.0,
+      "retrieved_count": 0,
+      "filtered_count": 0,
+      "fallback_triggered": false,
+      "generation": "",
+      "evaluation_error": "HTTPStatusError: Error response 429 while fetching https://api.mistral.ai/v1/chat/completions: {\"object\":\"error\",\"message\":\"Rate limit exceeded\",\"type\":\"rate_limited\",\"param\":null,\"code\":\"1300\",\"raw_status_code\":429}"
+    },
+    {
+      "id": 35,
+      "title": "Industry Scale Comparison: Net Income vs. Net Loss in 2024 (JPMorgan Chase vs. Intel)",
+      "query": "Contrast JPMorgan Chase's total consolidated GAAP net income with Intel's consolidated GAAP net loss for the year 2024.",
+      "expected_sources": [
+        "intc-2024",
+        "jpm-2024"
+      ],
+      "retrieved_sources": [
+        "jpm-2024",
+        "jpm-2025"
+      ],
+      "matched_sources": [
+        "jpm-2024"
+      ],
+      "source_recall": 0.5,
+      "source_precision": 0.5,
+      "ground_truth_numbers": [
+        "-2024",
+        "18756",
+        "19.23",
+        "19233",
+        "2024",
+        "58.47",
+        "58471"
+      ],
+      "generated_numbers": [
+        "-2024",
+        "00297",
+        "1",
+        "171",
+        "2024",
+        "211",
+        "22",
+        "39",
+        "582",
+        "58471",
+        "64",
+        "98871"
+      ],
+      "matched_numbers": [
+        "-2024",
+        "2024",
+        "58471"
+      ],
+      "numeric_recall": 0.429,
+      "retrieved_count": 10,
+      "filtered_count": 5,
+      "fallback_triggered": false,
+      "generation": "Based on the provided sources, the following information is available for **2024**:\n\n### **JPMorgan Chase's Total Consolidated GAAP Net Income (2024)**\n- **$58,471 million** ([Source 1], page 171, \"Consolidated statements of income\").\n\n### **Intel's Consolidated GAAP Net Loss (2024)**\n- **No data on Intel's 2024 GAAP net loss is provided in the given sources.**\n- The sources only contain JPMorgan Chase's financial data.\n\n### **Summary of What Is Known and What Remains Unanswered**\n- **Known:**\n  - JPMorgan Chase's **2024 GAAP net income** is **$58,471 million** ([Source 1]).\n- **Unanswered:**\n  - Intel's **2024 GAAP net loss** is **not provided** in the given sources.\n\n### **Sources**\n| chunk_id | fiscal_year | section_name |\n|-----------|-------------|--------------|\n| 22f00297-64ca-582f-bd39-ede211e98871 | 2024 | Item 1A - Risk Factors |"
+    },
+    {
+      "id": 36,
+      "title": "Capital Expenditure vs. Operational Squeeze: Interest Capitalization (Intel vs. Boeing)",
+      "query": "Contrast how Intel and Boeing leverage capitalized interest to offset their interest expenses in 2024.",
+      "expected_sources": [
+        "ba-2024",
+        "intc-2024"
+      ],
+      "retrieved_sources": [
+        "ba-2024",
+        "ba-2025"
+      ],
+      "matched_sources": [
+        "ba-2024"
+      ],
+      "source_recall": 0.5,
+      "source_precision": 0.5,
+      "ground_truth_numbers": [
+        "1.5",
+        "11.8",
+        "2024"
+      ],
+      "generated_numbers": [
+        "-2024",
+        "01",
+        "0184",
+        "03",
+        "1",
+        "1067",
+        "114",
+        "12",
+        "149",
+        "2",
+        "2024",
+        "2025",
+        "2440",
+        "2850",
+        "2874",
+        "3",
+        "3363",
+        "4",
+        "44",
+        "495",
+        "5",
+        "5.2",
+        "5908",
+        "712",
+        "799",
+        "8",
+        "80",
+        "87"
+      ],
+      "matched_numbers": [
+        "2024"
+      ],
+      "numeric_recall": 0.333,
+      "retrieved_count": 10,
+      "filtered_count": 2,
+      "fallback_triggered": false,
+      "generation": "### **Comparison of Capitalized Interest Usage by Boeing (2024) vs. Intel (No Data Available)**\n\n#### **Boeing\u2019s Capitalized Interest in 2024**\n- **Capitalized interest for 2024**: **$149 million** ([Source 2]).\n- **Total interest incurred (including capitalized)**: **$2,874 million** ([Source 1]).\n- **Net interest expense (after capitalization)**: **$2,440 million** ([Source 1]).\n- **Capitalized interest as a % of total interest incurred**:\n  **$149M / $2,874M \u2248 5.2%** ([Source 1,2]).\n\n#### **Intel\u2019s Capitalized Interest in 2024**\n- **No data on Intel\u2019s capitalized interest for 2024** is provided in the given sources.\n- **No comparison of total interest incurred or net interest expense** is available.\n\n### **Key Observations**\n- **Boeing\u2019s capitalized interest** in 2024 was **$149 million**, representing **~5.2% of total interest incurred**.\n- **No equivalent data for Intel** is available in the provided sources, so no direct comparison can be made.\n\n### **### Sources**\n| Source ID | chunk_id | fiscal_year | section_name |\n|-----------|-----------|-------------|---------------|\n| Source 1  | 495aa712-4f80-5c03-a01b-ff799d2850cb | 2025 | Item 8 - Financial Statements |\n| Source 2  | 0184b3bc-3363-5908-87b4-1067e114ad44 | 2024 | Item 8 - Financial Statements |"
+    },
+    {
+      "id": 37,
+      "title": "Headcount Restructuring Plans (Intel vs. Boeing)",
+      "query": "Compare and contrast the workforce reduction targets and restructuring charges disclosed by Intel and Boeing in their 2024/2025 filings.",
+      "expected_sources": [
+        "ba-2024",
+        "intc-2024",
+        "intc-2025"
+      ],
+      "retrieved_sources": [],
+      "matched_sources": [],
+      "source_recall": 0.0,
+      "source_precision": 0.0,
+      "ground_truth_numbers": [
+        "-33000",
+        "15",
+        "2.2",
+        "2.8",
+        "2024",
+        "2025",
+        "751"
+      ],
+      "generated_numbers": [],
+      "matched_numbers": [],
+      "numeric_recall": 0.0,
+      "retrieved_count": 0,
+      "filtered_count": 0,
+      "fallback_triggered": false,
+      "generation": "",
+      "evaluation_error": "HTTPStatusError: Error response 429 while fetching https://api.mistral.ai/v1/chat/completions: {\"object\":\"error\",\"message\":\"Rate limit exceeded\",\"type\":\"rate_limited\",\"param\":null,\"code\":\"1300\",\"raw_status_code\":429}"
+    },
+    {
+      "id": 38,
+      "title": "R&D Intensity Comparison (NVIDIA vs. Intel vs. Boeing) in 2025/2026",
+      "query": "Contrast the R&D intensity (R&D expense as a percentage of total consolidated revenue) of NVIDIA in FY2026 with Intel and Boeing in CY2025.",
+      "expected_sources": [
+        "ba-2025",
+        "intc-2025",
+        "nvda-2026"
+      ],
+      "retrieved_sources": [],
+      "matched_sources": [],
+      "source_recall": 0.0,
+      "source_precision": 0.0,
+      "ground_truth_numbers": [
+        "13774",
+        "18497",
+        "2025",
+        "2026",
+        "215938",
+        "2202",
+        "26.06",
+        "41494",
+        "52853",
+        "8.56"
+      ],
+      "generated_numbers": [],
+      "matched_numbers": [],
+      "numeric_recall": 0.0,
+      "retrieved_count": 0,
+      "filtered_count": 0,
+      "fallback_triggered": false,
+      "generation": "",
+      "evaluation_error": "HTTPStatusError: Error response 429 while fetching https://api.mistral.ai/v1/chat/completions: {\"object\":\"error\",\"message\":\"Rate limit exceeded\",\"type\":\"rate_limited\",\"param\":null,\"code\":\"1300\",\"raw_status_code\":429}"
+    },
+    {
+      "id": 39,
+      "title": "Geographic Concentration Risks: Taiwan and Asia Exposure (NVIDIA vs. Intel)",
+      "query": "How do NVIDIA and Intel compare in their disclosures of geographic concentration risks in Asia (specifically Taiwan) for their silicon manufacturing?",
+      "expected_sources": [
+        "intc-2025",
+        "nvda-2025",
+        "nvda-2026"
+      ],
+      "retrieved_sources": [],
+      "matched_sources": [],
+      "source_recall": 0.0,
+      "source_precision": 0.0,
+      "ground_truth_numbers": [],
+      "generated_numbers": [],
+      "matched_numbers": [],
+      "numeric_recall": 0.0,
+      "retrieved_count": 0,
+      "filtered_count": 0,
+      "fallback_triggered": false,
+      "generation": "",
+      "evaluation_error": "HTTPStatusError: Error response 429 while fetching https://api.mistral.ai/v1/chat/completions: {\"object\":\"error\",\"message\":\"Rate limit exceeded\",\"type\":\"rate_limited\",\"param\":null,\"code\":\"1300\",\"raw_status_code\":429}"
+    },
+    {
+      "id": 40,
+      "title": "Legal Proceedings Contingencies (JPMorgan Chase vs. Boeing) in 2025",
+      "query": "How do the litigation and legal contingency disclosure frameworks differ between JPMorgan Chase (a financial services firm) and Boeing (an industrial manufacturer) in their 2025 10-K filings?",
+      "expected_sources": [
+        "ba-2025",
+        "jpm-2025"
+      ],
+      "retrieved_sources": [],
+      "matched_sources": [],
+      "source_recall": 0.0,
+      "source_precision": 0.0,
+      "ground_truth_numbers": [
+        "737"
+      ],
+      "generated_numbers": [],
+      "matched_numbers": [],
+      "numeric_recall": 0.0,
+      "retrieved_count": 0,
+      "filtered_count": 0,
+      "fallback_triggered": false,
+      "generation": "",
+      "evaluation_error": "HTTPStatusError: Error response 429 while fetching https://api.mistral.ai/v1/chat/completions: {\"object\":\"error\",\"message\":\"Rate limit exceeded\",\"type\":\"rate_limited\",\"param\":null,\"code\":\"1300\",\"raw_status_code\":429}"
+    },
+    {
+      "id": 41,
+      "title": "NVIDIA's Compute & Networking Segment Revenues (FY24\u2013FY26)",
+      "query": "What were NVIDIA's segment revenues for the \"Compute & Networking\" segment across fiscal years 2024, 2025, and 2026?",
+      "expected_sources": [
+        "nvda-2026"
+      ],
+      "retrieved_sources": [],
+      "matched_sources": [],
+      "source_recall": 0.0,
+      "source_precision": 0.0,
+      "ground_truth_numbers": [
+        "116193",
+        "193479",
+        "2024",
+        "2025",
+        "2026",
+        "47405"
+      ],
+      "generated_numbers": [],
+      "matched_numbers": [],
+      "numeric_recall": 0.0,
+      "retrieved_count": 0,
+      "filtered_count": 0,
+      "fallback_triggered": false,
+      "generation": "",
+      "evaluation_error": "HTTPStatusError: Error response 429 while fetching https://api.mistral.ai/v1/chat/completions: {\"object\":\"error\",\"message\":\"Rate limit exceeded\",\"type\":\"rate_limited\",\"param\":null,\"code\":\"1300\",\"raw_status_code\":429}"
+    },
+    {
+      "id": 42,
+      "title": "Boeing's BDS Segment Operating Losses in 2024",
+      "query": "What was the total operating loss for Boeing's Defense, Space & Security (BDS) segment in 2024, and what was the primary driver of this loss?",
+      "expected_sources": [
+        "ba-2024"
+      ],
+      "retrieved_sources": [],
+      "matched_sources": [],
+      "source_recall": 0.0,
+      "source_precision": 0.0,
+      "ground_truth_numbers": [
+        "1764",
+        "2023",
+        "2024",
+        "3428",
+        "5413"
+      ],
+      "generated_numbers": [],
+      "matched_numbers": [],
+      "numeric_recall": 0.0,
+      "retrieved_count": 0,
+      "filtered_count": 0,
+      "fallback_triggered": false,
+      "generation": "",
+      "evaluation_error": "HTTPStatusError: Error response 429 while fetching https://api.mistral.ai/v1/chat/completions: {\"object\":\"error\",\"message\":\"Rate limit exceeded\",\"type\":\"rate_limited\",\"param\":null,\"code\":\"1300\",\"raw_status_code\":429}"
+    },
+    {
+      "id": 43,
+      "title": "JPMorgan Chase's Unaudited Pro Forma First Republic Net Income Contribution (2023)",
+      "query": "According to JPMorgan Chase's pro forma financial disclosures, what was the net income contributed by First Republic Bank to JPM's consolidated results for the year ended December 31, 2023?",
+      "expected_sources": [
+        "jpm-2024"
+      ],
+      "retrieved_sources": [],
+      "matched_sources": [],
+      "source_recall": 0.0,
+      "source_precision": 0.0,
+      "ground_truth_numbers": [
+        "2023",
+        "3.7",
+        "4.1",
+        "4.4"
+      ],
+      "generated_numbers": [],
+      "matched_numbers": [],
+      "numeric_recall": 0.0,
+      "retrieved_count": 0,
+      "filtered_count": 0,
+      "fallback_triggered": false,
+      "generation": "",
+      "evaluation_error": "HTTPStatusError: Error response 429 while fetching https://api.mistral.ai/v1/chat/completions: {\"object\":\"error\",\"message\":\"Rate limit exceeded\",\"type\":\"rate_limited\",\"param\":null,\"code\":\"1300\",\"raw_status_code\":429}"
+    },
+    {
+      "id": 44,
+      "title": "NVIDIA's H20 Export Restriction Inventory Write-Down (FY 2026)",
+      "query": "What was the total charge recognized by NVIDIA in the first quarter of fiscal year 2026 due to export licensing requirements imposed on its H20 product, and what was the impact?",
+      "expected_sources": [
+        "nvda-2026"
+      ],
+      "retrieved_sources": [],
+      "matched_sources": [],
+      "source_recall": 0.0,
+      "source_precision": 0.0,
+      "ground_truth_numbers": [
+        "20",
+        "2026",
+        "4.5"
+      ],
+      "generated_numbers": [],
+      "matched_numbers": [],
+      "numeric_recall": 0.0,
+      "retrieved_count": 0,
+      "filtered_count": 0,
+      "fallback_triggered": false,
+      "generation": "",
+      "evaluation_error": "HTTPStatusError: Error response 429 while fetching https://api.mistral.ai/v1/chat/completions: {\"object\":\"error\",\"message\":\"Rate limit exceeded\",\"type\":\"rate_limited\",\"param\":null,\"code\":\"1300\",\"raw_status_code\":429}"
+    },
+    {
+      "id": 45,
+      "title": "Intel's Capital Investments Classified as Construction in Progress (2024\u20132025)",
+      "query": "What were Intel's capital investments classified as construction in progress as of December 28, 2024, and December 27, 2025? Why did they decrease?",
+      "expected_sources": [
+        "intc-2025"
+      ],
+      "retrieved_sources": [],
+      "matched_sources": [],
+      "source_recall": 0.0,
+      "source_precision": 0.0,
+      "ground_truth_numbers": [
+        "18",
+        "2024",
+        "2025",
+        "27",
+        "28",
+        "34.5",
+        "50.4"
+      ],
+      "generated_numbers": [],
+      "matched_numbers": [],
+      "numeric_recall": 0.0,
+      "retrieved_count": 0,
+      "filtered_count": 0,
+      "fallback_triggered": false,
+      "generation": "",
+      "evaluation_error": "HTTPStatusError: Error response 429 while fetching https://api.mistral.ai/v1/chat/completions: {\"object\":\"error\",\"message\":\"Rate limit exceeded\",\"type\":\"rate_limited\",\"param\":null,\"code\":\"1300\",\"raw_status_code\":429}"
+    },
+    {
+      "id": 46,
+      "title": "Boeing's 737 MAX Customer Concessions Paid (2023\u20132024)",
+      "query": "What were the total concessions paid by Boeing to 737 MAX customers during the years ended December 31, 2024, and December 31, 2023?",
+      "expected_sources": [
+        "ba-2024"
+      ],
+      "retrieved_sources": [],
+      "matched_sources": [],
+      "source_recall": 0.0,
+      "source_precision": 0.0,
+      "ground_truth_numbers": [
+        "0.4",
+        "0.9",
+        "2023",
+        "2024",
+        "737"
+      ],
+      "generated_numbers": [],
+      "matched_numbers": [],
+      "numeric_recall": 0.0,
+      "retrieved_count": 0,
+      "filtered_count": 0,
+      "fallback_triggered": false,
+      "generation": "",
+      "evaluation_error": "HTTPStatusError: Error response 429 while fetching https://api.mistral.ai/v1/chat/completions: {\"object\":\"error\",\"message\":\"Rate limit exceeded\",\"type\":\"rate_limited\",\"param\":null,\"code\":\"1300\",\"raw_status_code\":429}"
+    },
+    {
+      "id": 47,
+      "title": "Intel's Goodwill Reallocation and Write-down for Intel Foundry (Q1 2024)",
+      "query": "What was the non-cash goodwill impairment loss recognized by Intel for its \"Intel Foundry\" reporting unit in the first quarter of 2024, and why was it recorded?",
+      "expected_sources": [
+        "intc-2024"
+      ],
+      "retrieved_sources": [],
+      "matched_sources": [],
+      "source_recall": 0.0,
+      "source_precision": 0.0,
+      "ground_truth_numbers": [
+        "2024",
+        "222"
+      ],
+      "generated_numbers": [],
+      "matched_numbers": [],
+      "numeric_recall": 0.0,
+      "retrieved_count": 0,
+      "filtered_count": 0,
+      "fallback_triggered": false,
+      "generation": "",
+      "evaluation_error": "HTTPStatusError: Error response 429 while fetching https://api.mistral.ai/v1/chat/completions: {\"object\":\"error\",\"message\":\"Rate limit exceeded\",\"type\":\"rate_limited\",\"param\":null,\"code\":\"1300\",\"raw_status_code\":429}"
+    },
+    {
+      "id": 48,
+      "title": "NVIDIA's Amortization Expense of Intangible Assets (FY 2024\u2013FY 2026)",
+      "query": "What was NVIDIA's amortization expense associated with intangible assets for fiscal years 2024, 2025, and 2026?",
+      "expected_sources": [
+        "nvda-2026"
+      ],
+      "retrieved_sources": [],
+      "matched_sources": [],
+      "source_recall": 0.0,
+      "source_precision": 0.0,
+      "ground_truth_numbers": [
+        "2024",
+        "2025",
+        "2026",
+        "488",
+        "593",
+        "614"
+      ],
+      "generated_numbers": [],
+      "matched_numbers": [],
+      "numeric_recall": 0.0,
+      "retrieved_count": 0,
+      "filtered_count": 0,
+      "fallback_triggered": false,
+      "generation": "",
+      "evaluation_error": "HTTPStatusError: Error response 429 while fetching https://api.mistral.ai/v1/chat/completions: {\"object\":\"error\",\"message\":\"Rate limit exceeded\",\"type\":\"rate_limited\",\"param\":null,\"code\":\"1300\",\"raw_status_code\":429}"
+    },
+    {
+      "id": 49,
+      "title": "Boeing's Program Accounting Quantity for the 777 Program (2023\u20132025)",
+      "query": "Track the program accounting quantities and undelivered units under firm orders for Boeing's 777/777X program from 2023 to 2025.",
+      "expected_sources": [
+        "ba-2023",
+        "ba-2024",
+        "ba-2025"
+      ],
+      "retrieved_sources": [],
+      "matched_sources": [],
+      "source_recall": 0.0,
+      "source_precision": 0.0,
+      "ground_truth_numbers": [
+        "2023",
+        "2024",
+        "2025",
+        "358",
+        "416",
+        "500",
+        "560",
+        "650"
+      ],
+      "generated_numbers": [],
+      "matched_numbers": [],
+      "numeric_recall": 0.0,
+      "retrieved_count": 0,
+      "filtered_count": 0,
+      "fallback_triggered": false,
+      "generation": "",
+      "evaluation_error": "HTTPStatusError: Error response 429 while fetching https://api.mistral.ai/v1/chat/completions: {\"object\":\"error\",\"message\":\"Rate limit exceeded\",\"type\":\"rate_limited\",\"param\":null,\"code\":\"1300\",\"raw_status_code\":429}"
+    },
+    {
+      "id": 50,
+      "title": "JPMorgan Chase's Purchase Money Note Issued to the FDIC",
+      "query": "What was the principal amount, interest rate, and maturity term of the Purchase Money Note issued by JPMorgan Chase to the FDIC in connection with the First Republic acquisition?",
+      "expected_sources": [
+        "jpm-2024",
+        "jpm-2025"
+      ],
+      "retrieved_sources": [],
+      "matched_sources": [],
+      "source_recall": 0.0,
+      "source_precision": 0.0,
+      "ground_truth_numbers": [
+        "3.4",
+        "50"
+      ],
+      "generated_numbers": [],
+      "matched_numbers": [],
+      "numeric_recall": 0.0,
+      "retrieved_count": 0,
+      "filtered_count": 0,
+      "fallback_triggered": false,
+      "generation": "",
+      "evaluation_error": "HTTPStatusError: Error response 429 while fetching https://api.mistral.ai/v1/chat/completions: {\"object\":\"error\",\"message\":\"Rate limit exceeded\",\"type\":\"rate_limited\",\"param\":null,\"code\":\"1300\",\"raw_status_code\":429}"
+    }
+  ]
+}
