@@ -27,5 +27,3 @@ All other eval artifacts (`golden_eval_*`, `*_progress.json`) are gitignored. Re
 ```bash
 GOLDEN_EVAL_QUERY_DELAY_SECONDS=60 PYTHONPATH=. .venv/bin/python scripts/golden_eval.py
 ```
-
-Use `GOLDEN_EVAL_QUERY_DELAY_SECONDS=60` to avoid Mistral rate limits.
