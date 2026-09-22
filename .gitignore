@@ -17,5 +17,8 @@ __pycache__/
 # Jupyter
 .ipynb_checkpoints/
 
-# Eval checkpoints (final JSON/MD in results/ are kept)
-results/*_progress.json
+# Eval artifacts — only canonical baseline is versioned (see results/README.md)
+results/*
+!results/README.md
+!results/baseline.json
+!results/baseline.md
