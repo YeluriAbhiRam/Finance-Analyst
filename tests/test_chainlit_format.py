@@ -59,7 +59,7 @@ def test_source_line_omits_missing_fields_without_inventing_pages() -> None:
     assert "page" not in line.lower()
 
 
-def test_format_includes_answer_sources_and_tech_details() -> None:
+def test_format_includes_answer_and_sources_only() -> None:
     md = format_pipeline_response(
         _result(
             sources=[
@@ -77,9 +77,10 @@ def test_format_includes_answer_sources_and_tech_details() -> None:
     assert "### Answer" in md
     assert "### Sources" in md
     assert "nvda-2024.htm" in md
-    assert "Technical details" in md
-    assert "1.20s" in md
-    assert "Retrieved chunks: **10**" in md
+    assert "Technical details" not in md
+    assert "ministral" not in md.lower()
+    assert "latency" not in md.lower()
+    assert "chunk" not in md.lower()
 
 
 def test_insufficient_evidence_banner() -> None:

@@ -13,6 +13,7 @@ the configured chat LLM (default: Mistral ``ministral-14b-latest``).
 
 from __future__ import annotations
 
+import json
 import logging
 import os
 import re
@@ -231,7 +232,8 @@ Rules you must follow:
 4. Avoid unsupported calculations. If you derive a figure (e.g. YoY change) from reported values, explicitly label it as a calculation and show the inputs. Prefer reporting values as stated in the filing.
 5. When discussing numbers from different filings or years, always name the fiscal year and document (filing / ticker) so periods are not mixed.
 6. Never invent page numbers, filing names, chunk ids, or source labels that were not provided.
-7. Be precise and concise."""
+7. Be precise and concise.
+8. The answer field must be plain natural-language prose with inline [Source N] citations. Never return JSON, YAML, code blocks, or nested objects in the answer."""
 
 
 def build_generation_messages(question: str, context_block: str) -> List[Dict[str, str]]:
@@ -250,6 +252,113 @@ def build_generation_messages(question: str, context_block: str) -> List[Dict[st
 
 
 _SOURCE_REF_RE = re.compile(r"\[Source\s+(\d+)\]", re.IGNORECASE)
+
+
+def _stringify_answer_value(value: Any) -> str:
+    """Render nested model output as readable prose."""
+    if isinstance(value, dict):
+        return _format_structured_answer_dict(value)
+    if isinstance(value, list):
+        parts = [_stringify_answer_value(item) for item in value]
+        return "; ".join(part for part in parts if part)
+    return str(value).strip()
+
+
+def _format_structured_answer_dict(data: Dict[str, Any]) -> str:
+    """
+    Convert accidental JSON-shaped answers into markdown prose for the UI.
+
+    Some providers occasionally nest objects (e.g. ``key_factors``) inside the
+    ``answer`` field despite the structured schema requesting a string.
+    """
+    wrapper_keys = {
+        "evidence_sufficient",
+        "answer",
+        "cited_source_ids",
+        "insufficient_reason",
+    }
+    if set(data.keys()) <= wrapper_keys and isinstance(data.get("answer"), (dict, list)):
+        return _stringify_answer_value(data["answer"])
+
+    key_factors = data.get("key_factors")
+    if isinstance(key_factors, list):
+        lines: List[str] = []
+        for index, item in enumerate(key_factors, start=1):
+            if not isinstance(item, dict):
+                lines.append(f"{index}. {item}")
+                continue
+            factor = (
+                item.get("factor")
+                or item.get("title")
+                or item.get("summary")
+                or "Factor"
+            )
+            lines.append(f"{index}. **{str(factor).strip()}**")
+            evidence = item.get("supporting_evidence")
+            if isinstance(evidence, list):
+                for entry in evidence:
+                    if isinstance(entry, dict):
+                        detail = (
+                            entry.get("description")
+                            or entry.get("text")
+                            or entry.get("summary")
+                        )
+                        if detail:
+                            lines.append(f"   - {detail}")
+                    elif entry:
+                        lines.append(f"   - {entry}")
+            elif evidence:
+                lines.append(f"   - {evidence}")
+            citations = item.get("citations")
+            if citations:
+                if isinstance(citations, list):
+                    cite_text = " ".join(str(cite) for cite in citations)
+                else:
+                    cite_text = str(citations)
+                if cite_text:
+                    lines.append(f"   - {cite_text}")
+        return "\n".join(lines)
+
+    for key in ("summary", "text", "content", "response"):
+        value = data.get(key)
+        if isinstance(value, str) and value.strip():
+            return value.strip()
+
+    lines: List[str] = []
+    for key, value in data.items():
+        if key in wrapper_keys:
+            continue
+        label = key.replace("_", " ").strip().title()
+        if isinstance(value, (dict, list)):
+            rendered = _stringify_answer_value(value)
+            if rendered:
+                lines.append(f"- **{label}:** {rendered}")
+        elif value:
+            lines.append(f"- **{label}:** {value}")
+    if lines:
+        return "\n".join(lines)
+    return json.dumps(data, indent=2)
+
+
+def _normalize_answer_text(answer: Any) -> str:
+    """Ensure UI consumers always receive markdown prose, not raw JSON."""
+    if answer is None:
+        return ""
+    if isinstance(answer, dict):
+        return _format_structured_answer_dict(answer).strip()
+    text = str(answer).strip()
+    if not text:
+        return ""
+    if text.startswith("{") or text.startswith("["):
+        try:
+            parsed = json.loads(text)
+        except json.JSONDecodeError:
+            return text
+        if isinstance(parsed, dict):
+            return _format_structured_answer_dict(parsed).strip()
+        if isinstance(parsed, list):
+            return _stringify_answer_value(parsed).strip()
+    return text
 
 
 def _citations_from_payload(
@@ -439,7 +548,7 @@ class AnswerGenerator:
 
         citations = _citations_from_payload(payload, normalized)
         evidence_sufficient = bool(payload.evidence_sufficient)
-        answer = (payload.answer or "").strip()
+        answer = _normalize_answer_text(payload.answer)
         if not evidence_sufficient and not answer:
             return _insufficient_result(
                 question,

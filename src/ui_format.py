@@ -1,10 +1,10 @@
 """
 src/ui_format.py
 ================
-Markdown rendering helpers for the Chainlit (and future) UI.
+Markdown rendering helpers for the demo UI.
 
 Kept separate from ``app.py`` so formatters can be unit-tested without
-importing the Chainlit runtime.
+importing the Gradio / Chainlit runtime.
 """
 
 from __future__ import annotations
@@ -17,9 +17,10 @@ from src.pipeline import PipelineResult
 
 def format_source_line(citation: SourceCitation) -> str:
     """
-    Build one source bullet from pipeline metadata only.
+    Build one source bullet from filing provenance only.
 
     Never invents page numbers — only includes fields present on the citation.
+    Omits internal chunk ids from the user-facing view.
     """
     parts: List[str] = []
 
@@ -42,12 +43,12 @@ def format_source_line(citation: SourceCitation) -> str:
     if citation.section_name:
         parts.append(citation.section_name)
 
-    label = " — ".join(parts) if parts else f"chunk `{citation.chunk_id}`"
+    label = " — ".join(parts) if parts else "SEC filing excerpt"
     return f"• [Source {citation.source_id}] {label}"
 
 
 def format_pipeline_response(result: PipelineResult) -> str:
-    """Render a ``PipelineResult`` as professional markdown for the chat UI."""
+    """Render a ``PipelineResult`` as user-facing markdown (answer + sources)."""
     meta = result.metadata
     sections: List[str] = []
 
@@ -72,16 +73,4 @@ def format_pipeline_response(result: PipelineResult) -> str:
     else:
         sections.append("### Sources\n\n_No sources cited._")
 
-    tech = (
-        "<details>\n"
-        "<summary>Technical details</summary>\n\n"
-        f"- Retrieval latency: **{meta.retrieval_latency_seconds:.2f}s**\n"
-        f"- Generation latency: **{meta.generation_latency_seconds:.2f}s**\n"
-        f"- Total latency: **{meta.total_latency_seconds:.2f}s**\n"
-        f"- Retrieved chunks: **{meta.retrieved_count}**\n"
-        f"- Cited sources: **{meta.cited_count}**\n"
-        f"- Model: `{meta.provider}/{meta.model}`\n"
-        "\n</details>"
-    )
-    sections.append(tech)
     return "\n\n".join(sections)

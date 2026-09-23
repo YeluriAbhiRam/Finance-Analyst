@@ -80,11 +80,8 @@ def answer_question(question: str) -> str:
     except Exception as exc:
         logger.exception("Pipeline failed for question=%r", question[:120])
         return (
-            "**Startup / pipeline error**\n\n"
-            f"```\n{type(exc).__name__}: {exc}\n```\n\n"
-            "On Hugging Face Spaces, set **Secrets**: `QDRANT_URL`, "
-            "`QDRANT_API_KEY`, `VOYAGE_API_KEY`, and `MISTRAL_AI_STUDIO_KEY` "
-            "(alias: `MISTRAL_API_KEY`). Locally, use `.env`. See README.md."
+            "Something went wrong answering that question. "
+            "Please try again in a moment."
         )
 
 
@@ -94,9 +91,9 @@ def build_demo() -> gr.Blocks:
             """
 # Financial Intelligence RAG
 
-Ask questions about the indexed SEC 10-K filings (Boeing, Intel, JPMorgan, NVIDIA).
+Ask questions about indexed SEC Form 10-K filings for Boeing, Intel, JPMorgan, and NVIDIA.
 
-Answers are grounded in retrieved passages (Voyage + Qdrant Cloud → Mistral).
+Answers cite the filing passages used.
 """
         )
         question = gr.Textbox(

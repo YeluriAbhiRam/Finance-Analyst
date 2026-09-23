@@ -17,6 +17,7 @@ from src.generation import (
     SourceCitation,
     _LLMGenerationPayload,
     _citations_from_payload,
+    _normalize_answer_text,
     format_evidence_block,
     generate_answer,
 )
@@ -96,6 +97,53 @@ def test_citations_drop_out_of_range_and_invented_ids(
     assert citations[0].filing_source == "ba-2023.htm"
     assert citations[0].fiscal_year == "2023"
     assert citations[0].chunk_id == "chunk-a"
+
+
+def test_normalize_answer_text_flattens_json_key_factors() -> None:
+    raw = (
+        '{"evidence_sufficient": true, "answer": {"key_factors": ['
+        '{"factor": "Surging demand for AI and data center solutions.", '
+        '"supporting_evidence": ["Data Center revenue growth"], '
+        '"citations": ["[Source 3] (fiscal_year=2026, section=Item 7 - MD&A)"]'
+        "}]}}"
+    )
+    answer = _normalize_answer_text(raw)
+    assert "Surging demand for AI and data center solutions." in answer
+    assert "[Source 3]" in answer
+    assert "{" not in answer
+
+
+def test_normalize_answer_text_preserves_plain_prose() -> None:
+    answer = _normalize_answer_text(
+        "Revenue was $77,794 million [Source 1]."
+    )
+    assert answer == "Revenue was $77,794 million [Source 1]."
+
+
+@pytest.mark.asyncio
+async def test_agenerate_normalizes_json_answer_from_structured_llm(
+    sample_chunks: List[RetrievedChunk],
+) -> None:
+    payload = _LLMGenerationPayload(
+        answer=(
+            '{"evidence_sufficient": true, "answer": {"key_factors": ['
+            '{"factor": "AI demand drove Data Center growth.", '
+            '"citations": ["[Source 1]"]}]}}'
+        ),
+        cited_source_ids=[1],
+        evidence_sufficient=True,
+    )
+    structured = MagicMock()
+    structured.ainvoke = AsyncMock(return_value=payload)
+    mock_llm = MagicMock()
+    mock_llm.with_structured_output.return_value = structured
+
+    result = await AnswerGenerator(llm=mock_llm).agenerate(
+        "Why did NVIDIA stock rise?",
+        sample_chunks,
+    )
+    assert "AI demand drove Data Center growth." in result.answer
+    assert "{" not in result.answer
 
 
 def test_citations_harvest_from_answer_when_ids_missing(

@@ -140,13 +140,9 @@ async def on_message(message: cl.Message) -> None:
     await thinking.send()
 
     try:
-        async with cl.Step(name="Retrieve → rerank → generate", type="run") as step:
+        async with cl.Step(name="Searching filings", type="run") as step:
             result = await pipeline.aask(question)
-            step.output = (
-                f"{result.metadata.total_latency_seconds:.2f}s total · "
-                f"{result.metadata.retrieved_count} chunks · "
-                f"{'sufficient' if result.metadata.evidence_sufficient else 'insufficient'} evidence"
-            )
+            step.output = "Done"
         thinking.content = format_pipeline_response(result)
         await thinking.update()
     except Exception as exc:
