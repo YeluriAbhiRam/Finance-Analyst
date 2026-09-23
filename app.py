@@ -68,7 +68,7 @@ def _get_pipeline() -> RAGPipeline:
         raise RuntimeError(_init_error) from exc
 
 
-def answer_question(question: str) -> str:
+def _answer_question_impl(question: str) -> str:
     """Run retrieve → rerank → generate once and return markdown for the UI."""
     question = (question or "").strip()
     if not question:
@@ -83,6 +83,14 @@ def answer_question(question: str) -> str:
             "Something went wrong answering that question. "
             "Please try again in a moment."
         )
+
+
+try:
+    import spaces
+
+    answer_question = spaces.GPU(duration=120)(_answer_question_impl)
+except ImportError:
+    answer_question = _answer_question_impl
 
 
 def build_demo() -> gr.Blocks:
