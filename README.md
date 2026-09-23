@@ -3,8 +3,9 @@ title: Financial Intelligence RAG
 emoji: 📈
 colorFrom: blue
 colorTo: green
-sdk: docker
-app_port: 7860
+sdk: gradio
+sdk_version: 4.44.1
+app_file: app.py
 pinned: false
 short_description: Evaluation-driven SEC 10-K RAG (Voyage, Qdrant, Mistral)
 ---
@@ -23,7 +24,7 @@ This project is a **Financial RAG** system built to surface the right evidence f
 
 ```
 User
-  → Chainlit UI
+  → Gradio UI (Hugging Face Spaces)  /  optional local Chainlit
   → Query
   → Dense retrieval (Voyage embeddings → Qdrant Cloud)
   → Reranking (Voyage)
@@ -36,7 +37,8 @@ Orchestration for the demo path is a thin `RAGPipeline` (`src/pipeline.py`): it 
 
 | Component | Role in the deployed stack |
 |---|---|
-| **Chainlit** | Chat UI over `RAGPipeline` |
+| **Gradio** (`app.py`) | Free Hugging Face Spaces UI over `RAGPipeline` |
+| **Chainlit** (`chainlit_app.py`) | Optional local chat UI (same pipeline) |
 | **Voyage** (`voyage-finance-2`) | Query/document embeddings |
 | **Qdrant Cloud** | Vector store for chunk embeddings + metadata filters |
 | **Voyage** (`rerank-2.5`) | Cross-encoder-style reranking of candidates |
@@ -119,13 +121,51 @@ From the golden suite and demo smoke cases:
 
 ## Deployment
 
-- **Local UI:** `PYTHONPATH=. chainlit run app.py --host 127.0.0.1 --port 8000`
-- **Hugging Face Spaces:** **Docker** Space (CPU basic). Container command:  
-  `chainlit run app.py --host 0.0.0.0 --port 7860 --headless`  
-  Secrets (never committed): `QDRANT_URL`, `QDRANT_API_KEY`, `VOYAGE_API_KEY`, `MISTRAL_AI_STUDIO_KEY`  
-  Lean image deps: `requirements-space.txt`. See `Dockerfile`.
+### Hugging Face Spaces (free Gradio SDK)
 
-All model and vector operations in the deployed demo are remote APIs; no local GPU weights are required for that path.
+Docker Spaces are paid on current HF plans; this demo targets a **free Gradio** Space.
+
+1. Create (or reuse) a Space with **SDK = Gradio**, hardware **CPU basic**.
+2. Push this repo to the Space (see steps below). Gradio entrypoint: **`app.py`**.
+3. In **Settings → Variables and secrets**, set:
+
+| Secret | Purpose |
+|---|---|
+| `QDRANT_URL` | Qdrant Cloud URL |
+| `QDRANT_API_KEY` | Qdrant Cloud key |
+| `VOYAGE_API_KEY` | Voyage embeddings + rerank |
+| `MISTRAL_AI_STUDIO_KEY` | Mistral generation (alias: `MISTRAL_API_KEY`) |
+
+4. Prefer installing the lean cloud deps on the Space. Either:
+   - push with `requirements-space.txt` copied to `requirements.txt` on the Space remote, **or**
+   - keep both files and ensure the Space build uses the space file (HF Gradio installs `requirements.txt` by default).
+
+**Push example** (from this repo, after `hf auth login` / SSH to `hf.co`):
+
+```bash
+git remote add hf git@hf.co:spaces/abhiramyeluri/Intelligent-Finance-rag
+# One-time: make the Space install the lean dependency set
+cp requirements-space.txt requirements.txt
+git add requirements.txt README.md app.py
+git commit -m "chore: point Space at Gradio lean requirements"
+git push hf feat/deploy-rag-demo:main
+# restore full local requirements from git if you need them again:
+# git checkout HEAD~1 -- requirements.txt
+```
+
+Safer pattern: clone the Space separately, copy `app.py`, `src/`, `config/`, `requirements-space.txt` (as `requirements.txt`), `README.md`, and `.chainlit/` is optional for Gradio.
+
+All model/vector calls in the deployed demo are remote APIs; no local GPU weights are required.
+
+### Local UI
+
+```bash
+# Gradio (same as Spaces)
+PYTHONPATH=. python app.py
+
+# Optional Chainlit
+PYTHONPATH=. chainlit run chainlit_app.py --host 127.0.0.1 --port 8000
+```
 
 ## Engineering Decisions
 
@@ -134,8 +174,8 @@ All model and vector operations in the deployed demo are remote APIs; no local G
 | **Qdrant Cloud** | Managed vector search with payload filters; keeps the Space free of a local vector DB |
 | **Voyage** | Finance-oriented embeddings + API reranker without hosting embedding/rerank models on the Space |
 | **Mistral** | Capable grounded generation via API at controllable cost for a portfolio demo |
-| **Chainlit** | Minimal chat UI over an existing Python pipeline without a custom frontend |
-| **Hugging Face Spaces (Docker)** | Public demo hosting compatible with Chainlit (not Gradio-native) |
+| **Gradio** | Free Hugging Face Spaces SDK; thin UI over the same `RAGPipeline` |
+| **Chainlit** | Optional richer local chat UI; not used on the free Gradio Space |
 
 ## Limitations
 
@@ -161,10 +201,11 @@ Possible next steps (not implemented today):
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt          # full local/dev stack
-# pip install -r requirements-space.txt  # lean cloud/demo set
+# pip install -r requirements-space.txt  # lean Gradio + cloud APIs only
 
 cp .env.example .env   # fill secrets — never commit .env
 
-PYTHONPATH=. chainlit run app.py --host 127.0.0.1 --port 8000
+PYTHONPATH=. python app.py               # Gradio on :7860
+PYTHONPATH=. chainlit run chainlit_app.py --host 127.0.0.1 --port 8000
 PYTHONPATH=. python scripts/ask.py "What was Boeing revenue in 2023?"
 ```

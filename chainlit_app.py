@@ -1,10 +1,12 @@
 """
-app.py
-======
-Minimal Chainlit UI over the existing Financial RAG pipeline.
+chainlit_app.py
+===============
+Optional local Chainlit UI over the existing Financial RAG pipeline.
 
-Thin presentation layer only — all retrieve → rerank → generate work is
-delegated to ``src.pipeline.RAGPipeline``. No duplicate retrieval or LLM calls.
+Hugging Face Spaces (free Gradio SDK) uses ``app.py`` instead.
+
+Run locally:
+    PYTHONPATH=. chainlit run chainlit_app.py --host 127.0.0.1 --port 8000
 """
 
 from __future__ import annotations

@@ -1,8 +1,8 @@
-# Runtime dependencies for Hugging Face Spaces (Docker + Chainlit demo).
-# Cloud stack only: Qdrant Cloud + Voyage APIs + Mistral API + Chainlit UI.
+# Runtime dependencies for Hugging Face Spaces (free Gradio SDK).
+# Cloud stack only: Qdrant Cloud + Voyage APIs + Mistral API + Gradio UI.
 # Does NOT include local torch / sentence-transformers / Jupyter (see requirements.txt).
 
-chainlit>=2.0.0,<3.0.0
+gradio>=4.0.0,<6.0.0
 python-dotenv>=1.0.0
 pydantic>=2.0.0
 numpy>=1.26.0
