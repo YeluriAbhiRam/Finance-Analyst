@@ -57,3 +57,8 @@ pytest-asyncio>=0.23.0          # async test support for pipeline tests
 # ── Notebook Exploration ──────────────────────────────────────────────────────
 jupyterlab>=4.0.0
 ipykernel>=6.29.0
+
+# ── Demo UI ───────────────────────────────────────────────────────────────────
+gradio>=4.0.0,<6.0.0            # Hugging Face Spaces (free Gradio SDK) — app.py
+chainlit>=2.0.0,<3.0.0          # optional local Chainlit UI — chainlit_app.py
+

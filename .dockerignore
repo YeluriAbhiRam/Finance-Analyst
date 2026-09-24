@@ -1,0 +1,28 @@
+# Build context hygiene for Hugging Face Spaces / Docker
+.venv/
+.git/
+.github/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.DS_Store
+.idea/
+.vscode/
+.env
+.files/
+*.egg-info/
+
+# Local-only artifacts (not used by the cloud Spaces runtime)
+data/qdrant_local/
+data/index/
+data/processed/
+notebooks/
+results/golden_eval*
+results/*_progress.json
+
+# Dev / eval scripts are not required to serve the Chainlit demo
+# (kept in the repo; excluded from the image to keep builds smaller)
+scripts/
+tests/

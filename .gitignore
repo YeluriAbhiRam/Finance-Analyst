@@ -22,3 +22,6 @@ results/*
 !results/README.md
 !results/baseline.json
 !results/baseline.md
+
+# Chainlit — keep config; ignore generated translation packs
+.chainlit/translations/

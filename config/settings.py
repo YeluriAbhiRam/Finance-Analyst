@@ -116,3 +116,13 @@ SEMANTIC_BREAKPOINT_THRESHOLD_AMOUNT: float = float(
 # Max PDFs processed in parallel.  Each PDF can require ~2-4 GB RAM during
 # embedding inference — tune this based on available machine memory.
 MAX_CONCURRENT_PDFS: int = int(os.getenv("MAX_CONCURRENT_PDFS", "4"))
+
+# ─── Answer Generation ────────────────────────────────────────────────────────
+
+# Sampling temperature for grounded answer synthesis (0.0 = deterministic).
+GENERATION_TEMPERATURE: float = float(os.getenv("GENERATION_TEMPERATURE", "0.0"))
+
+# Truncate each evidence passage to this many characters before prompting.
+GENERATION_MAX_EVIDENCE_CHARS: int = int(
+    os.getenv("GENERATION_MAX_EVIDENCE_CHARS", "4000")
+)

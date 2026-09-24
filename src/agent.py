@@ -52,20 +52,19 @@ OpenAI env vars required:
 import atexit
 import asyncio
 import logging
-import os
 import re
 from typing import Any, Dict, List, Optional, Set
 
 # ─── Third-Party ──────────────────────────────────────────────────────────────
 from dotenv import load_dotenv
-from langchain_core.messages import HumanMessage, SystemMessage
-from langchain_core.output_parsers import StrOutputParser
 from langchain_core.prompts import ChatPromptTemplate
 from langgraph.graph import END, START, StateGraph
 from pydantic import BaseModel, Field
 from typing_extensions import TypedDict
 
 # ─── Internal ─────────────────────────────────────────────────────────────────
+from src.generation import AnswerGenerator
+from src.llm import build_chat_llm
 from src.retrieval import HybridRetriever, RetrievedChunk
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -85,211 +84,22 @@ logger = logging.getLogger("rag.agent")
 for _name in ("httpx", "openai", "huggingface_hub", "urllib3", "transformers"):
     logging.getLogger(_name).setLevel(logging.WARNING)
 
-# ─────────────────────────────────────────────────────────────────────────────
-# 1.  Configuration constants
-# ─────────────────────────────────────────────────────────────────────────────
-
-try:
-    from config.settings import AZURE_OPENAI_API_VERSION
-except ImportError:
-    AZURE_OPENAI_API_VERSION = os.getenv("AZURE_OPENAI_API_VERSION", "2024-12-01-preview")
-
 # Default retrieval hyper-parameters
 _DEFAULT_TOP_K: int = 20
 _DEFAULT_RERANK_TOP_N: int = 10
-_LLM_REQUEST_TIMEOUT: float = float(os.getenv("LLM_REQUEST_TIMEOUT_SECONDS", "90"))
-_LLM_MAX_RETRIES: int = int(os.getenv("LLM_MAX_RETRIES", "2"))
 
-# ─────────────────────────────────────────────────────────────────────────────
-# 2.  LLM Client Factory
-# ─────────────────────────────────────────────────────────────────────────────
+# Back-compat alias — grading and any callers still using ``_build_llm``.
+_build_llm = build_chat_llm
 
-
-def _build_azure_llm(azure_key: str, temperature: float) -> Any:
-    """Construct an ``AzureChatOpenAI`` client. See ``_build_llm`` for env vars."""
-    from langchain_openai import AzureChatOpenAI
-
-    deployment = (
-        os.getenv("AZURE_OPENAI_CHAT_DEPLOYMENT", "")
-        or os.getenv("AZURE_DEPLOYMENT_NAME_4DOT1_MINI", "")
-        or os.getenv("AZURE_DEPLOYMENT_NAME_4DOT1", "")
-    )
-    endpoint = os.getenv("AZURE_OPENAI_ENDPOINT", "")
-    if not endpoint:
-        raise RuntimeError(
-            "AZURE_OPENAI_ENDPOINT must be set when using Azure OpenAI. "
-            "Add it to your .env file."
-        )
-    if not deployment:
-        raise RuntimeError(
-            "AZURE deployment name is missing. Set one of: "
-            "AZURE_OPENAI_CHAT_DEPLOYMENT, AZURE_DEPLOYMENT_NAME_4DOT1_MINI, "
-            "or AZURE_DEPLOYMENT_NAME_4DOT1 in .env."
-        )
-    logger.info(
-        "LLM client: AzureChatOpenAI | deployment=%s | api_version=%s",
-        deployment,
-        AZURE_OPENAI_API_VERSION,
-    )
-    return AzureChatOpenAI(
-        azure_deployment=deployment,
-        azure_endpoint=endpoint,
-        api_key=azure_key,  # type: ignore[arg-type]
-        api_version=AZURE_OPENAI_API_VERSION,
-        temperature=temperature,
-        request_timeout=_LLM_REQUEST_TIMEOUT,
-        max_retries=_LLM_MAX_RETRIES,
-    )
+# Shared generator singleton (lazy) so prompts stay in ``src/generation``.
+_answer_generator: Optional[AnswerGenerator] = None
 
 
-def _build_openai_llm(openai_key: str, temperature: float) -> Any:
-    """Construct a ``ChatOpenAI`` client. See ``_build_llm`` for env vars."""
-    from langchain_openai import ChatOpenAI
-
-    model = os.getenv("OPENAI_CHAT_MODEL", "gpt-4o-mini")
-    logger.info("LLM client: ChatOpenAI | model=%s", model)
-    return ChatOpenAI(
-        model=model,
-        api_key=openai_key,  # type: ignore[arg-type]
-        temperature=temperature,
-        request_timeout=_LLM_REQUEST_TIMEOUT,
-        max_retries=_LLM_MAX_RETRIES,
-    )
-
-
-def _build_groq_llm(groq_key: str, temperature: float) -> Any:
-    """
-    Construct a ``ChatGroq`` client for A/B-testing the pipeline against a
-    Groq-hosted open-source model. See ``_build_llm`` for env vars.
-
-    NOTE: Groq's hosted model lineup changes over time and varies by account
-    — verify ``GROQ_MODEL`` against your account's available models
-    (``GET https://api.groq.com/openai/v1/models``) before relying on the
-    default. As of this writing, ``openai/gpt-oss-120b`` (OpenAI's 120B
-    open-weight model) is the strongest general-purpose model available.
-    """
-    from langchain_groq import ChatGroq
-
-    model = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
-    logger.info("LLM client: ChatGroq | model=%s", model)
-    return ChatGroq(
-        model=model,
-        api_key=groq_key,  # type: ignore[arg-type]
-        temperature=temperature,
-        timeout=_LLM_REQUEST_TIMEOUT,
-        max_retries=_LLM_MAX_RETRIES,
-    )
-
-
-def _build_mistral_llm(mistral_key: str, temperature: float) -> Any:
-    """Construct a Mistral client using the validated free-tier model."""
-    from langchain_mistralai import ChatMistralAI
-
-    model = os.getenv("MISTRAL_MODEL", "ministral-14b-latest")
-    logger.info("LLM client: ChatMistralAI | model=%s", model)
-    return ChatMistralAI(
-        model=model,
-        api_key=mistral_key,  # type: ignore[arg-type]
-        temperature=temperature,
-        timeout=_LLM_REQUEST_TIMEOUT,
-        max_retries=_LLM_MAX_RETRIES,
-    )
-
-
-def _build_llm(temperature: float = 0.0) -> Any:
-    """
-    Construct a ChatModel instance for the active LLM provider.
-
-    Resolution order:
-        0. ``LLM_PROVIDER`` env var explicitly set to ``"azure"``, ``"openai"``,
-            ``"groq"``, or ``"mistral"`` → forces that provider (raises if its credentials are
-         missing). This is the intended way to A/B-test the pipeline against
-         a Groq-hosted open-source model without disturbing whichever
-         Azure/OpenAI credentials are already configured — e.g. run the eval
-         once with ``LLM_PROVIDER`` unset (default provider) and once with
-         ``LLM_PROVIDER=groq`` set, then diff the two result JSONs.
-      1. ``AZURE_OPENAI_API_KEY`` present  →  ``AzureChatOpenAI``
-      2. ``OPENAI_API_KEY`` present        →  ``ChatOpenAI``
-      3. ``GROQ_API_KEY`` present          →  ``ChatGroq``
-    4. ``MISTRAL_AI_STUDIO_KEY`` present →  ``ChatMistralAI``
-    5. None present                      →  ``RuntimeError``
-
-    Azure configuration is read from:
-      ``AZURE_OPENAI_API_KEY``, ``AZURE_OPENAI_ENDPOINT``,
-      ``AZURE_OPENAI_CHAT_DEPLOYMENT``  (default: ``"gpt-4o-mini"``),
-      ``AZURE_OPENAI_API_VERSION``      (from config.settings or env).
-
-    OpenAI configuration is read from:
-      ``OPENAI_API_KEY``,
-      ``OPENAI_CHAT_MODEL``  (default: ``"gpt-4o-mini"``).
-
-    Groq configuration is read from:
-      ``GROQ_API_KEY``,
-      ``GROQ_MODEL``  (default: ``"openai/gpt-oss-120b"``).
-      Get a key at https://console.groq.com — put it in your local ``.env``
-      file as ``GROQ_API_KEY=...``. Never hardcode it in source or commit it.
-
-        Mistral configuration is read from:
-            ``MISTRAL_AI_STUDIO_KEY``,
-            ``MISTRAL_MODEL``  (default: ``"ministral-14b-latest"``).
-
-    Args:
-        temperature: Sampling temperature forwarded to the model.  Use 0.0
-                     for deterministic grading and generation.
-
-    Returns:
-        A ``langchain_core.language_models.BaseChatModel`` instance.
-
-    Raises:
-        RuntimeError: If ``LLM_PROVIDER`` names an unknown/uncredentialed
-                      provider, or if no credentials are found at all.
-    """
-    provider_override = os.getenv("LLM_PROVIDER", "").strip().lower()
-    azure_key = os.getenv("AZURE_OPENAI_API_KEY", "")
-    openai_key = os.getenv("OPENAI_API_KEY", "")
-    groq_key = os.getenv("GROQ_API_KEY", "")
-    mistral_key = os.getenv("MISTRAL_AI_STUDIO_KEY", "")
-
-    builders = {
-        "azure": azure_key,
-        "openai": openai_key,
-        "groq": groq_key,
-        "mistral": mistral_key,
-    }
-    if provider_override:
-        if provider_override not in builders:
-            raise RuntimeError(
-                f"Unknown LLM_PROVIDER={provider_override!r}. "
-                "Use 'azure', 'openai', 'groq', or 'mistral'."
-            )
-        if not builders[provider_override]:
-            raise RuntimeError(
-                f"LLM_PROVIDER={provider_override!r} but its API key env var "
-                "is not set. Add it to your .env file."
-            )
-        if provider_override == "azure":
-            return _build_azure_llm(azure_key, temperature)
-        if provider_override == "openai":
-            return _build_openai_llm(openai_key, temperature)
-        if provider_override == "groq":
-            return _build_groq_llm(groq_key, temperature)
-        return _build_mistral_llm(mistral_key, temperature)
-
-    if azure_key:
-        return _build_azure_llm(azure_key, temperature)
-    if openai_key:
-        return _build_openai_llm(openai_key, temperature)
-    if groq_key:
-        return _build_groq_llm(groq_key, temperature)
-    if mistral_key:
-        return _build_mistral_llm(mistral_key, temperature)
-
-    raise RuntimeError(
-        "No LLM credentials found. Set OPENAI_API_KEY (standard OpenAI), "
-        "AZURE_OPENAI_API_KEY + AZURE_OPENAI_ENDPOINT (Azure OpenAI), or "
-        "GROQ_API_KEY (Groq-hosted open-source models), or "
-        "MISTRAL_AI_STUDIO_KEY (Mistral) in your environment or .env file."
-    )
+def _get_answer_generator() -> AnswerGenerator:
+    global _answer_generator
+    if _answer_generator is None:
+        _answer_generator = AnswerGenerator()
+    return _answer_generator
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -900,19 +710,13 @@ async def generate_node(state: AgentState) -> Dict[str, Any]:
     """
     Graph node — Answer Synthesis.
 
-    Synthesizes a grounded, citation-backed answer from the filtered
-    document chunks.  Each citation includes the ``chunk_id``,
-    ``fiscal_year``, and ``section_name`` drawn from the chunk metadata.
+    Delegates to ``src.generation.AnswerGenerator`` so generation prompts,
+    context assembly, and structured citations live in one module.  The
+    markdown form of the result is stored in ``generation`` for golden-eval
+    compatibility.
 
     State reads:  ``question``, ``filtered_documents``
     State writes: ``generation``
-
-    Args:
-        state: Current ``AgentState``.
-
-    Returns:
-        Partial state dict with ``generation`` populated as a markdown
-        string containing the answer and a citations block.
     """
     question: str = state["question"]
     filtered_docs: List[Dict[str, Any]] = state.get("filtered_documents", [])
@@ -922,46 +726,15 @@ async def generate_node(state: AgentState) -> Dict[str, Any]:
         len(filtered_docs),
     )
 
-    # Build a numbered context block with source labels
-    context_parts: List[str] = []
-    for i, doc in enumerate(filtered_docs, start=1):
-        meta = doc.get("metadata", {})
-        label = (
-            f"[Source {i}] "
-            f"chunk_id={doc['chunk_id']} | "
-            f"fiscal_year={meta.get('fiscal_year', 'N/A')} | "
-            f"section={meta.get('section_name', 'N/A')}"
-        )
-        context_parts.append(f"{label}\n{doc['text']}")
-    context_block = "\n\n---\n\n".join(context_parts)
+    result = await _get_answer_generator().agenerate(question, filtered_docs)
+    generation = result.to_markdown()
 
-    generate_prompt = ChatPromptTemplate.from_messages(
-        [
-            (
-                "system",
-                "You are a senior financial analyst assistant specialising in SEC 10-K filings. "
-                "Answer the user's question using ONLY the provided source passages. "
-                "Be precise, quantitative where possible, and cite each source inline "
-                "using its [Source N] label. "
-                "At the end, include a '### Sources' section listing every cited source "
-                "with its chunk_id, fiscal_year, and section_name. "
-                "If the passages do not contain enough information to answer fully, "
-                "state what is known and what remains unanswered.",
-            ),
-            (
-                "human",
-                "Question:\n{question}\n\n"
-                "Context passages:\n{context}",
-            ),
-        ]
+    logger.info(
+        "generate_node | generation length=%d chars | evidence_sufficient=%s | citations=%d",
+        len(generation),
+        result.evidence_sufficient,
+        len(result.citations),
     )
-
-    llm = _build_llm(temperature=0.0)
-    chain = generate_prompt | llm | StrOutputParser()
-
-    generation: str = await chain.ainvoke({"question": question, "context": context_block})
-
-    logger.info("generate_node | generation length=%d chars", len(generation))
     return {"generation": generation}
 
 
